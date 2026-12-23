@@ -1,0 +1,17 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes material from one public Lean library.
+
+1. steklov-paper1-palomar by Igor Kozyrev
+   (https://github.com/ikozyrev3/steklov-paper1-palomar), commit
+   e864f6c93f7ceaf1f7eaa587b7cdb394640ad6c8, licensed under the Apache License,
+   Version 2.0 (LICENSE). Copyright (c) 2026 Igor Kozyrev.
+   - lean/MagneticThreshold/Proofs/LayerMollify.lean: the namespace Mollify
+     (sections 1 to 4), on the convergence of mollifications in L^2, is adapted
+     from the file SteklovLean/Mollify.lean of that library. It was changed for
+     this product.
+
+The five files in lean/MaxwellCapacity/ are from the Lean library of another
+paper of the author
+(https://github.com/david44hello/paper_inversive-distance-maxwell-capacity),
+under the same license. They are unchanged.

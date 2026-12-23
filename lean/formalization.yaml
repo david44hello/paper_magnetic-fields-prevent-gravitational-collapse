@@ -1,0 +1,291 @@
+version: v0.4
+project:
+  name: >-
+    Magnetic fields against gravitational collapse: the sharp mass-to-flux threshold
+  description: >-
+    All numbered theorems of the paper, for clouds of gas in a magnetic field B without divergence. Unless
+    something else is said, the density rho >= 0 is in L^1 and L^(6/5). W is the gravitational energy and E_mag
+    the magnetic energy. A loading function is a bounded h with div(h B) = 4 pi G rho. lambda is the largest mass
+    per flux of the field lines (essential supremum) in units of 1/(2 pi sqrt(G)), and for fields that are not
+    Lipschitz it stands for esssup |h| / sqrt(G). An outer field is B_ext + b with |B_ext| <= B_0 and b square
+    integrable, and E_b is the energy of b. (lemma_loading) Lemma 1: for a bounded Lipschitz field and an
+    integrable density, loading functions exist if and only if lambda is finite, and then the least esssup |h| is
+    sqrt(G) lambda. (theorem_static_weighted, theorem_static_identity) Theorem 1: |W| <= lambda^2 E_mag for a
+    bounded, Lipschitz and square integrable field with finite mass per flux almost everywhere in the gas, and for
+    every square integrable field with a loading function, there with an exact formula for the difference.
+    (theorem_outer) Theorem 2: |W| <= lambda^2 E_b + C_Phi in an outer field, with C_Phi = sqrt(2 lambda) G^(3/4)
+    B_0^(1/2) M^(3/2) for the mass M. (proposition_frozen) Proposition 1: maps with positive determinant that are
+    Lipschitz in both directions and carry mass and flux along keep the infimum of esssup |h| over the loading
+    functions. (theorem_time, newtonCapacity_closedBall, theorem_outertime) Theorems 3 and 4: for a motion by such
+    maps, with a square integrable field and with kinetic and internal energies K, U >= 0 and K + U + E_mag + W <=
+    E_0 at all times (E_b in place of E_mag in an outer field with a fixed B_0), if lambda < 1, the energies are
+    bounded and no mass gathers in a point or on a curve of finite length as long as the motion exists. The
+    capacity of a ball, which enters the bound for the mass in a compact set, is its radius. (theorem_sharp)
+    Theorem 5: for every lambda > 1 there is a smooth cloud with E_mag + W < 0, and this energy tends to minus
+    infinity when the cloud contracts with its field. (proposition_disk, proposition_disk_motion) Proposition 2:
+    the field and the forces of an ideal thin disk, and its motion by change of scale, with collapse from rest in
+    finite time for lambda > 1 and a positive lower bound of the radius for lambda < 1. (theorem_iff) Theorem 6:
+    for a uniform field that is deformed smoothly in a bounded region, with a given integrable load of its lines,
+    E_b + W is bounded below if and only if almost no line is above the threshold. (filament_admissible,
+    theorem_filament_a, theorem_filament_b) Theorem 7, isothermal filaments across a field, for loads that allow a
+    finite energy, condition (10): (a) if the outer pressure is positive and every bundle of lines that carries
+    mass is strictly below the critical mass per length, the energy is bounded below, and no mass gathers on a
+    line as long as it stays below a constant together with the kinetic energy; (b) if one bundle is strictly
+    above it, the energy has no lower bound. (chandrasekhar_inequality, theorem_excess) Theorem 8: in a motion as
+    in Theorem 4 from a bounded Lipschitz field, with U >= 3 kappa int rho^(4/3) and no condition on lambda, the
+    same conclusion holds if lambda_1^2 + q < 1 for some lambda_1 in (0, 1). Here q = (esssup (1 - theta))^(4/3)
+    (M_2/M_Ch)^(2/3), where theta is the share of its gas that each line may keep to have at most lambda_1 times
+    the threshold, M_2 is the rest of the mass (the excess mass) and M_Ch is the largest mass that the pressure
+    holds without a field. M_Ch is positive. (proposition_soft, proposition_soft_barrier) Proposition 3: the same
+    for U >= kappa/(gamma - 1) int rho^gamma, 6/5 < gamma < 4/3, with U continuous in time and a positive excess
+    mass, if U < U_* at the start and E_0 + C_1/lambda_1 < (1 - 1/k) U_*, with the barrier U_*, C_1 and k as in
+    the paper. U_* tends to infinity as the excess mass tends to 0. (layer_potential_exists, theorem_layer)
+    Theorem 9: the exact energy identity for periodic layers of finite thickness with a periodic loading function
+    that is bounded by the mean mass per flux. (theorem_slip_a, theorem_slip_a_limsup, theorem_slip_b) Theorem 10,
+    for gas of constant mass that slips through an outer field in any way: the bounds of Theorem 4 hold if the
+    infimum of esssup |h| / sqrt(G) over the loading functions stays below a number less than 1 and the supplied
+    energy is bounded, and at one time an inequality relates the excess mass of a star to its gravitational
+    energy. (theorem_gr) Theorem 11, general relativity: for a complete, connected, orientable three-manifold with
+    one asymptotically flat end and data that satisfy Einstein's constraint equations with an ideal magnetized
+    fluid slower than light and with integrable densities, e >= 0 and e^2 >= rho_0^2 + p^2, if div(h B) = 4 pi D
+    with |h| <= 1 - v_perp and h B in W^{1,2}_loc, the total mass is at least the rest mass. The positive mass
+    theorem with charge, a result of others, is a hypothesis of this theorem. No other theorem assumes a result of
+    others. (lemma_witten_frame, lemma_witten_eigenvalue) Lemma 2: the divergence identity for spinors with the
+    field in the connection, and the lowest eigenvalue of its potential.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.AP]
+  msc2020: [76W05, 85A30, 35Q35, 83C05]
+sources:
+- title: "Below a sharp mass-to-flux threshold, magnetic fields prevent gravitational collapse to a point"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25576641
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25576641
+  relationship: formalizes
+  note: >-
+    Preprint, version 1 (10.5281/zenodo.25576642). 10.5281/zenodo.25576641 is the concept DOI for all versions.
+    The numbers of the compared statements are those of version 1.
+- title: "Boundary value problems for Dirac-type equations"
+  authors: [Robert A. Bartnik, Piotr T. Chrusciel]
+  id: 10.1515/crll.2005.2005.579.13
+  type: paper
+  location: https://doi.org/10.1515/crll.2005.2005.579.13
+  relationship: other
+  note: >-
+    J. reine angew. Math. 579 (2005), 13-73, arXiv:math/0307278. Its Theorem 11.9, the positive mass theorem with
+    charge, is the hypothesis ChargedPositiveMass of theorem_gr (Theorem 11), for one end, with the field h B in
+    place of the electric field and without a magnetic field. The hypothesis asks for a stronger condition on the
+    densities than the printed theorem, so it says no more than the source.
+- title: "Sharp constants in the Hardy-Littlewood-Sobolev and related inequalities"
+  authors: [Elliott H. Lieb]
+  id: 10.2307/2007032
+  type: paper
+  location: https://doi.org/10.2307/2007032
+  relationship: background
+  note: >-
+    Ann. of Math. 118 (1983), 349-374. The source of the constant 1.148 in Proposition 3. The library proves the
+    bound that is needed from the sharp Sobolev inequality.
+related_formalizations:
+- id: https://github.com/david44hello/paper_inversive-distance-maxwell-capacity/tree/799d3466221d940c84f282ba633f27c03fae1375
+  relationship: builds-on
+  note: >-
+    Lean library of another paper of the author, tag v4.02, Apache License 2.0. The folder MaxwellCapacity has
+    five of its files, unchanged, with estimates for the Newtonian potential.
+- id: https://github.com/ikozyrev3/steklov-paper1-palomar/tree/e864f6c93f7ceaf1f7eaa587b7cdb394640ad6c8
+  relationship: builds-on
+  note: >-
+    Lean library by Igor Kozyrev, Apache License 2.0. The namespace Mollify (sections 1 to 4) of
+    MagneticThreshold/Proofs/LayerMollify.lean, on the convergence of mollifications, is adapted from its file
+    SteklovLean/Mollify.lean.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Magnetic fields against gravitational collapse: the sharp mass-to-flux threshold
+  abstract: >-
+    Machine-checked proofs of the numbered theorems of the source paper: Theorems 1 to 11, Propositions 1 to 3 and
+    Lemmas 1 and 2. The size of the gravitational energy of a cloud of gas is at most lambda^2 times the energy of
+    its magnetic field, where lambda is the largest mass per flux of the field lines (essential supremum) in units
+    of 1/(2 pi sqrt(G)), and the constant is sharp. If lambda < 1, a cloud that carries its flux along and gets no
+    energy cannot gather mass in a point or on a curve of finite length. The library also proves the version for a
+    cloud in an outer field, the exact condition for a given load of the lines, the critical mass per length of
+    isothermal filaments, conditions with pressure, an identity for layers, bounds for gas that slips through its
+    field, and in general relativity, under the conditions of Theorem 11, that the total mass is at least the rest
+    mass. Theorem 11, on general relativity, takes the positive mass theorem with charge of Bartnik and Chrusciel
+    as a hypothesis. All other theorems assume no result of others.
+status:
+  scope: >-
+    The 27 compared theorems state all numbered theorems of the paper and four further statements of its text: the
+    capacity of a ball, the condition (10), the inequality (14) and the potential of a layer. A motion is a family
+    of states, each the image of the first one under a map with positive determinant that is Lipschitz in both
+    directions and carries mass and flux along, and the kinetic and internal energy are numbers with the stated
+    inequalities. No equation of motion is solved and no theorem says that a motion exists, except for the radius
+    of the thin disk. Theorem 11 is conditional on the positive mass theorem with charge (Bartnik and Chrusciel,
+    Theorem 11.9), stated as the hypothesis ChargedPositiveMass. No other theorem assumes a result of others or an
+    open step of the paper. The theorem of Polya and Szego, the Sobolev inequality in three dimensions with its
+    sharp constant (both for Lipschitz functions >= 0 with compact support) and the formula of Schroedinger and
+    Lichnerowicz are proved in the library. Not formalized are: the energy balance of real gas, that flows with
+    shocks are Lipschitz in both directions and that U is continuous in them; the bound inside equipotential
+    surfaces, the example of a zero of the field and the total mass as a flux through large spheres; the size of a
+    star, fragmentation, Theorem 3 for the thin disk, the energies of the disk and the limit of a medium without
+    mass around it; the contracted states for other pressure laws; the critical mass (13) for equal load and its
+    comparison with computed equilibria (Table 1 and Figure 1); the value 4.555 of M_Ch and that it is the mass of
+    a polytrope, the condition for equal mass per flux and the numbers after Theorem 8, and the cases gamma <= 6/5
+    and gamma > 4/3; that a layer has a loading function, and the bound for layers with an uneven load; the
+    numerical values for stars in Section 10 with Table 2, among them the share of about one half in the abstract;
+    the function h of Theorem 11 from the lines of the field, black holes and the motion of the data in time; the
+    estimates in physical units and the simulations. CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The ratio lambda is written lam. In the identity (6) and in Theorems 2 to 4 it is given by a loading function
+    with esssup |h| = sqrt(G) lambda, as in the paper. Theorem 3 includes its consequence that no mass gathers in
+    a point or on a curve of finite length. Theorem 7 (a) is stated for all states with the given load, so it
+    needs no motion that connects them. Theorem 10 (b) is stated at one time, and the innermost mass of the
+    rearranged gas is held by a closed ball or by the whole space. In Theorem 11 the total energy and momentum are
+    fluxes through large spheres in the mean over the radii between r and 2r, the theorem says that they exist,
+    and the conditions div B = 0 and rho_0 >= 0 are not needed. Lemma 2 is stated on an open set of a chart.
+    Several proofs take another route than the printed ones, WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: MagneticThreshold
+  statements:
+  - source: "Lemma 1, Section 2. For G > 0, a bounded Lipschitz field without divergence and an integrable density >= 0."
+    lean: MagneticThreshold.lemma_loading
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1, inequality (5), Section 3. For a bounded, Lipschitz, square integrable field without divergence and mu finite almost everywhere in the gas. Values in [0, infinity]."
+    lean: MagneticThreshold.theorem_static_weighted
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1, identity (6), Section 3. For a square integrable field without divergence and a loading function with esssup |h| = sqrt(G) lambda."
+    lean: MagneticThreshold.theorem_static_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, Section 3. For a field B_ext + b without divergence, |B_ext| <= B_0, b square integrable, and a loading function with esssup |h| = sqrt(G) lambda."
+    lean: MagneticThreshold.theorem_outer
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 1, Section 4. For maps that are Lipschitz in both directions with positive determinant, and locally integrable density and field."
+    lean: MagneticThreshold.proposition_frozen
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, Section 4: the capacity of a ball of radius R > 0 is R."
+    lean: MagneticThreshold.newtonCapacity_closedBall
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, Section 4, with its consequence. For lambda < 1 and K + U + E_mag + W <= E_0, K, U >= 0, during any set of times."
+    lean: MagneticThreshold.theorem_time
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, Section 4. The energy bound for lambda <= 1, the bounds for W and for the masses for lambda < 1, in an outer field with the same bound B_0 at all times."
+    lean: MagneticThreshold.theorem_outertime
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, Section 5. For every lambda > 1."
+    lean: MagneticThreshold.theorem_sharp
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 2, Section 5: the disk, its field, the change of scale and the forces. For lambda, M, a > 0."
+    lean: MagneticThreshold.proposition_disk
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 2, Section 5: the equation of motion (9) and the cases lambda > 1, lambda = 1 and lambda < 1."
+    lean: MagneticThreshold.proposition_disk_motion
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6, Section 6. For B_0 > 0 and an integrable load m >= 0."
+    lean: MagneticThreshold.theorem_iff
+    module: RegistryChallenge
+    status: proved
+  - source: "Condition (10), Section 7. For B_0 > 0 and an integrable load >= 0."
+    lean: MagneticThreshold.filament_admissible
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7 (a), Section 7. For P_e > 0 and a load with (10), if every bundle that carries mass satisfies (11)."
+    lean: MagneticThreshold.theorem_filament_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7 (b), Section 7. For P_e >= 0 and a load with (10), if one bundle violates (11) strictly."
+    lean: MagneticThreshold.theorem_filament_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Inequality (14) and the mass M_Ch, Section 8. For G, kappa > 0."
+    lean: MagneticThreshold.chandrasekhar_inequality
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8, Section 8. For 0 < lambda_1 < 1 and lambda_1^2 + q < 1, with U >= 3 kappa int rho^(4/3)."
+    lean: MagneticThreshold.theorem_excess
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3, Section 8. For 6/5 < gamma < 4/3, 0 < lambda_1 < 1 and an excess mass M_2 > 0, on an interval of times with U continuous."
+    lean: MagneticThreshold.proposition_soft
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3, Section 8, last claim: U_* tends to infinity as M_2 tends to 0."
+    lean: MagneticThreshold.proposition_soft_barrier
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 9: the periodic potential of a layer of finite thickness exists and is unique up to null sets."
+    lean: MagneticThreshold.layer_potential_exists
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 9, Section 9. For a periodic loading function with |h| <= sqrt(G) lambda, where lambda belongs to the mean mass per flux."
+    lean: MagneticThreshold.theorem_layer
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 10 (a), Section 10. If Q <= Q_* and the infimum of esssup |h| / sqrt(G) is at most lambda_* < 1 at all times."
+    lean: MagneticThreshold.theorem_slip_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 10 (a), Section 10, last sentence. If the upper limit of lambda(t) for t -> T is less than 1 and Q is bounded above."
+    lean: MagneticThreshold.theorem_slip_a_limsup
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 10 (b), inequality (15), Section 10. At one time, for 0 <= omega <= 1 and lambda_1 > 0."
+    lean: MagneticThreshold.theorem_slip_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 11, Section 11. For |h| <= 1 - v_perp, e >= 0 and e^2 >= rho_0^2 + p^2, given the positive mass theorem with charge as the hypothesis ChargedPositiveMass."
+    lean: MagneticThreshold.theorem_gr
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2, Appendix A, the identity, on an open set of a chart for an orthonormal frame of class C^2."
+    lean: MagneticThreshold.lemma_witten_frame
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2, Appendix A, the lowest eigenvalue of V."
+    lean: MagneticThreshold.lemma_witten_eigenvalue
+    module: RegistryChallenge
+    status: proved

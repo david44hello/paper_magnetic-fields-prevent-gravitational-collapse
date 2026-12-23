@@ -1,0 +1,59 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Lemma 1: a loading function exists if and only if the largest mass per flux (essential supremum) is finite. Then the smallest esssup |h| is 2 pi G esssup mu, and some h with this supremum has |h(x)| <= 2 pi G mu(x)	Section 2	MagneticThreshold.lemma_loading	PROVED	For G > 0, a bounded Lipschitz field without divergence and an integrable density >= 0. The last bound holds on every line for a Borel density, and on almost every line otherwise.	yes
+The flow of the field exists for all times and preserves volume	Section 2	MagneticThreshold.exists_flow	PROVED	For a bounded Lipschitz field without divergence. It is also unique.	
+The infimum of esssup |h| / sqrt(G) over the loading functions is the lambda of the lines	Section 2	MagneticThreshold.bestLoad_eq_loadRatio; MagneticThreshold.bestLoad_attained	PROVED	The first for a bounded Lipschitz field without divergence and an integrable density >= 0, also if both sides are infinite. The second for locally integrable density and field, if there is a loading function.	
+The gravitational field, its divergence and the energy W	Section 3	MagneticThreshold.gravField_facts	PROVED	For densities >= 0 in L^1 and L^(6/5): the field is square integrable and minus the weak gradient of the potential, div g = -4 pi G rho, and W is half the integral of the density against the potential.	
+Theorem 1, the inequality (5)	Section 3	MagneticThreshold.theorem_static_weighted	PROVED	With values in [0, infinity], for a bounded, Lipschitz and square integrable field without divergence, if mu is finite almost everywhere in the gas.	yes
+Theorem 1, the identity (6)	Section 3	MagneticThreshold.theorem_static_identity	PROVED	For every square integrable field without divergence and every loading function with esssup |h| = sqrt(G) lambda.	yes
+Theorem 2, the inequality (7)	Section 3	MagneticThreshold.theorem_outer	PROVED	The mass is the integral of the density.	yes
+C_Phi = 2 G M^2 / R_Phi, and the flux through a disk of radius R_Phi	Section 3	MagneticThreshold.outerConst_eq	PROVED	For lambda, B_0, M > 0.	
+The factor lambda^2 cannot be improved for any lambda > 0 (after Theorem 2)	Section 3	MagneticThreshold.sharp_ratio	PROVED	By clouds without an outer field.	
+Proposition 1	Section 4	MagneticThreshold.proposition_frozen	PROVED	In both directions, and for the infimum of esssup |h|.	yes
+Theorem 3, the bounds for the energies and the masses	Section 4	MagneticThreshold.theorem_time	PROVED	For any set of times. K and U are numbers with the inequalities in the statement.	yes
+Theorem 3: the capacity of a ball is its radius	Section 4	MagneticThreshold.newtonCapacity_closedBall	PROVED	For the variational capacity and a radius R > 0.	yes
+No mass gathers in a point or on a curve of finite length (Section 1, after Theorem 3)	Sections 1 and 4	MagneticThreshold.theorem_time; MagneticThreshold.theorem_outertime	PROVED	If lambda < 1, under the conditions of Theorems 3 and 4.	yes
+Theorem 4	Section 4	MagneticThreshold.theorem_outertime	PROVED	With the bound B_0 for the outer field at all times.	yes
+Isothermal gas under an outer pressure: the free energy is at least c_s^2 M	Section 4	MagneticThreshold.isothermal_free_energy	PROVED	For a cloud of finite volume, with both inequalities of the display.	
+Irregular motions: the bound for the mass in balls passes to weak limits	Section 4	MagneticThreshold.mass_bound_weak_limit	PROVED	For densities that converge weakly to a measure.	
+Theorem 5	Section 5	MagneticThreshold.theorem_sharp	PROVED	For every lambda > 1. The cloud and the field are smooth, and the energy of the contracted states tends to minus infinity.	yes
+Proposition 2: the disk, its mass per flux, the change of scale and the forces	Section 5	MagneticThreshold.proposition_disk	PROVED	The force in the plane is a limit from above. It uses the jump of the field across the plane. Off the plane the field is locally a gradient.	yes
+Proposition 2: the equation of motion (9) and the three cases	Section 5	MagneticThreshold.proposition_disk_motion	PROVED	The motion is a radius that solves the equation. The first part says that all parts of the disk move with the force exactly if (9) holds.	yes
+The field in the plane of the disk, g_r = -(3 pi / 4) G M r / a^3 (proof of Proposition 2)	Section 5	MagneticThreshold.maclaurin_disk_field	PROVED	For r < a and G = 1, as the limit from both sides.	
+No force across the plane, and none in the plane outside the disk (proof of Proposition 2)	Section 5	MagneticThreshold.disk_reflection	PROVED	By reflection: the horizontal components are even, the vertical one is odd, and the magnetic pressure is the same on both sides. In the plane outside the disk B_z tends to 0, by proposition_disk.	
+Theorem 6	Section 6	MagneticThreshold.theorem_iff	PROVED	The class has smooth deformations that are the identity outside a bounded set.	yes
+The condition (10): states with finite energy exist if and only if the load is admissible	Section 7	MagneticThreshold.filament_admissible	PROVED	For B_0 > 0 and an integrable load >= 0.	yes
+Theorem 7 (a)	Section 7	MagneticThreshold.theorem_filament_a	PROVED	For all states with the given load, so no motion that connects them is needed.	yes
+Theorem 7 (b)	Section 7	MagneticThreshold.theorem_filament_b	PROVED	The states are given for each small radius r, and most of the gas of the bundle lies in a disk of radius r.	yes
+The condition (11) solved for the mass per length, (12)	Section 7	MagneticThreshold.bundle_condition_iff	PROVED	For G, c_s and the mass per length > 0.	
+A motion that carries mass and flux along keeps the load of the lines	Section 7	MagneticThreshold.filament_motion	PROVED	As long as the energies are finite.	
+The inequality (14) and the mass M_Ch	Section 8	MagneticThreshold.chandrasekhar_inequality	PROVED	For G, kappa > 0. M_Ch is positive and is itself a mass that the internal energy can hold.	yes
+Theorem 8	Section 8	MagneticThreshold.theorem_excess	PROVED	With one bound for K, U, E_b and |W| during the motion.	yes
+Proposition 3	Section 8	MagneticThreshold.proposition_soft; MagneticThreshold.proposition_soft_barrier	PROVED	On an interval of times that contains 0. The second theorem is the limit of U_* for M_2 -> 0.	yes
+The number C_1 of Theorem 8 is one that Proposition 3 allows	Section 8	MagneticThreshold.kept_part_energy	PROVED		
+|W| <= 1.148 G (int rho^(6/5))^(5/3), from the sharp constant in the inequality of Hardy, Littlewood and Sobolev	Section 8	MagneticThreshold.gravEnergy_le_hls; MagneticThreshold.sharp_sobolev	PROVED	For densities >= 0 in L^1 and L^(6/5), deduced from the sharp Sobolev inequality.	
+Theorem 9	Section 9	MagneticThreshold.theorem_layer; MagneticThreshold.layer_potential_exists	PROVED	Per cell, for a layer whose gas lies between two planes. The second theorem says that the periodic potential exists and is unique up to null sets.	yes
+Theorem 10 (a)	Section 10	MagneticThreshold.theorem_slip_a; MagneticThreshold.theorem_slip_a_limsup	PROVED	The second theorem is the last sentence of part (a).	yes
+Theorem 10 (b), the inequality (15)	Section 10	MagneticThreshold.theorem_slip_b	PROVED	At one time.	yes
+The rearranged gas of the star and the ball with its innermost mass exist	Section 10	MagneticThreshold.exists_innermost	PROVED	For every mass up to that of the star. If it is the whole mass, the whole space may take the place of the ball.	
+The excess mass of a star, and its formula for a bounded Lipschitz field	Section 10	MagneticThreshold.excessMass_attained; MagneticThreshold.excessMass_eq	PROVED	The infimum is attained. For a regular field it is the integral of (1 - theta) rho.	
+The gas that has left its first line is at least the excess mass	Section 10	MagneticThreshold.excessMass_le_moved	PROVED	For a bounded Lipschitz field, if the rest of the gas loads almost no line above lambda_1 mu_c.	
+Theorem 11	Section 11	MagneticThreshold.theorem_gr	PROVED	Given the positive mass theorem with charge (Bartnik and Chrusciel, Theorem 11.9), the hypothesis ChargedPositiveMass.	yes
+Condition (i) of Theorem 11 for dust and ideal gases with 1 < Gamma <= 2	Section 11	MagneticThreshold.ideal_gas_condition	PROVED	Dust is the case p = 0.	
+The electric field and its product with B (proof of Theorem 11)	Section 11	MagneticThreshold.electric_field_formulas	PROVED	In Euclidean space, with the cross product.	
+Lemma 2, the identity	Appendix A	MagneticThreshold.lemma_witten_frame	PROVED	On an open set of a chart, for an orthonormal frame.	yes
+Lemma 2, the identity for every spin connection that respects the frame	Appendix A	MagneticThreshold.lemma_witten	PROVED	For a function R with which the formula of Schroedinger and Lichnerowicz holds.	
+Lemma 2, the lowest eigenvalue of V	Appendix A	MagneticThreshold.lemma_witten_eigenvalue	PROVED		yes
+Clifford matrices as in Appendix A exist	Appendix A	MagneticThreshold.exists_clifford	PROVED		
+The formula of Schroedinger and Lichnerowicz, cited in the proof of Lemma 2	Appendix A	MagneticThreshold.schrodingerLichnerowiczFormula	PROVED	In three dimensions, for an orthonormal frame of class C^2.	
+Symmetric rearrangement does not increase the Dirichlet integral (proof of Theorem 2)	Section 3	MagneticThreshold.polyaSzego	PROVED	For Lipschitz functions >= 0 with compact support.	
+Rearranged gas has a gravitational energy of at least the same size (proof of Theorem 10 (b))	Section 10	MagneticThreshold.gravEnergy_le_of_rearrangement	PROVED	In the paper from Riesz's inequality, here from the theorem of Polya and Szego.	
+Flows with shocks are Lipschitz in both directions, U is continuous in them, and the energy of real gas does not grow	Sections 4, 8 and 10		NOT FORMALIZED	In the theorems the energy condition and, in Proposition 3, the continuity of U are hypotheses.	
+The bound inside every equipotential surface, the example of a zero of the field, and the total mass as a flux through large spheres	Section 3		NOT FORMALIZED		
+The size of a star, fragmentation, Theorem 3 for the thin disk, the energies of the disk and the limit of a medium without mass around it	Sections 4 and 5		NOT FORMALIZED		
+The contracted states for other pressure laws (after Theorems 5 and 6)	Sections 5 and 6		NOT FORMALIZED		
+The critical mass (13) for equal load, the twelve computed equilibria, Table 1 and Figure 1	Section 7		NOT FORMALIZED		
+The value 4.555 of the Chandrasekhar mass, the condition for equal mass per flux and the numbers after Theorem 8, and the cases gamma <= 6/5 and gamma > 4/3	Section 8		NOT FORMALIZED		
+The loading function of a layer, and the bound for a layer with an uneven load	Section 9		NOT FORMALIZED		
+The numbers for a star and Table 2, among them the share of about one half in the abstract	Section 10		NOT FORMALIZED	They are computed from (15), which is proved, without its last term and for a polytrope of index 3/2.	
+The function h of Theorem 11 from the lines of the field, black holes, and the motion of the data in time	Section 11		NOT FORMALIZED		
+Estimates in physical units and the simulations, (17)	Sections 12 and 13		NOT FORMALIZED		

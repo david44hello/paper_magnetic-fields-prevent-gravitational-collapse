@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 18:05:44 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 5fcccb821a8e6e1962b13a59ff356e6b74c4a6b79c6e5c5161c510999f30f7f8
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 18:05:43 UTC (signed by DigiCert, serial 0x06F3630CF1ECC6A939B758F4215B4B2E; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 18:05 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981335 at 2026-12-23 18:27:53 UTC (block hash 0000000000000000000096fd238d7a0794640e866957b4e81d4cfe1d4815f73a; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 5fcccb821a8e6e1962b13a59ff356e6b74c4a6b79c6e5c5161c510999f30f7f8) at 2026-12-23 18:05:43 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): magnetic_fields_prevent_gravitational_collapse_v1.pdf.tsr certifies magnetic_fields_prevent_gravitational_collapse_v1.pdf (SHA-256 7acff52426193dcb49bffa1d366a4648d52cb95c506c3b91c6f285d913693cd1) at 2026-12-23 18:05:43 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5fcccb821a8e6e1962b13a59ff356e6b74c4a6b79c6e5c5161c510999f30f7f8) — Pending Bitcoin confirmation — submitted 2026-12-23 18:05 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): magnetic_fields_prevent_gravitational_collapse_v1.pdf.ots certifies magnetic_fields_prevent_gravitational_collapse_v1.pdf (SHA-256 7acff52426193dcb49bffa1d366a4648d52cb95c506c3b91c6f285d913693cd1) — Pending Bitcoin confirmation — submitted 2026-12-23 18:05 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5fcccb821a8e6e1962b13a59ff356e6b74c4a6b79c6e5c5161c510999f30f7f8) — Confirmed in Bitcoin block #981335 at 2026-12-23 18:27:53 UTC (block 0000000000000000000096fd238d7a0794640e866957b4e81d4cfe1d4815f73a).
+- OpenTimestamps (.ots): magnetic_fields_prevent_gravitational_collapse_v1.pdf.ots certifies magnetic_fields_prevent_gravitational_collapse_v1.pdf (SHA-256 7acff52426193dcb49bffa1d366a4648d52cb95c506c3b91c6f285d913693cd1) — Confirmed in Bitcoin block #981335 at 2026-12-23 18:27:53 UTC (block 0000000000000000000096fd238d7a0794640e866957b4e81d4cfe1d4815f73a).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------

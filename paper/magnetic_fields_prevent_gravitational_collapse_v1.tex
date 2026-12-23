@@ -1,0 +1,844 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Below a sharp mass-to-flux threshold, magnetic fields prevent gravitational collapse to a point},
+  pdfauthor={Dave Goel}
+}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BB}{\mathbf B}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\gv}{\mathbf g}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ww}{\mathbf w}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\ez}{\mathbf e_z}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\esup}{\operatorname*{ess\,sup}}
+\newcommand{\Capa}{\operatorname{Cap}}
+\newcommand{\nm}[1]{\|#1\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\EB}{E_{\mathrm{mag}}}
+\newcommand{\muc}{\mu_{\mathrm c}}
+
+\title{\textbf{Below a sharp mass-to-flux threshold, magnetic\\ fields prevent gravitational collapse to a point}}
+\author{Dave Goel}
+\date{\small \href{https://doi.org/10.5281/zenodo.25576642}{December 23, 2026, 18:05 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/LKDSZ.BPWJV}{mathpreprints.org/LKDSZ.BPWJV}}
+
+\begin{document}
+\maketitle
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_magnetic-fields-prevent-gravitational-collapse/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-23, 18:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25576642}{doi:10.5281/zenodo.25576642} (latest \href{https://doi.org/10.5281/zenodo.25576641}{25576641}) $\cdot$ \href{https://github.com/david44hello/paper_magnetic-fields-prevent-gravitational-collapse/tree/v1}{GitHub v1}
+\end{itemize}}
+\setcounter{footnote}{1}
+
+\begin{abstract}
+Stars form where gravity overcomes the magnetic field in interstellar gas. For sixty years this contest has been judged by a critical ratio of mass to magnetic flux, known only for thin disks, small disturbances and computed equilibria. We prove that $1/(2\pi\sqrt G)$ is the exact energy threshold in three dimensions, for clouds of every shape and disturbances of every size. The most heavily loaded field lines decide, not the mean. As long as they stay below the threshold by a fixed margin, however small, and no energy is supplied, a cloud of finite mass and energy may break up, but no part of it can collapse to a point, whatever its rotation, turbulence, shocks and cooling. This holds for every pressure law with nonnegative internal energy, and for isothermal gas under an outer pressure. In a perfect conductor the loads of the lines do not change as long as the motion is regular. Real gas slips through its field. Then the same inequality bounds from below the share of a star's gas that must have come from other field lines. For a model of the first young star, far more strongly bound than its cloud core, this bound is about one half if the core began with at most half the threshold on its lines, under further conditions stated in the text. Above the threshold an ideal thin disk at rest collapses to a point in finite time. For isothermal filaments across the field, uniform along their length and held by an outer pressure, we find the exact critical mass per length; twelve published equilibria reach 91 to 97 percent of it. The proof of the main inequality is short: the mass per flux, counted along each field line, turns the field into a rival of gravity in Thomson's variational principle.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a star to form, gravity must overcome the magnetic field that is frozen into interstellar gas. Both the gravitational and the magnetic energy of a cloud of size $a$ grow like $1/a$ when it contracts with its flux and keeps its shape, so contraction alone does not decide the contest. What decides is the ratio of mass to magnetic flux, which the motion of a perfect conductor does not change~\cite{MestelSpitzer1956}. A critical value of this ratio is used throughout the theory of star formation and in the interpretation of Zeeman observations. It is known in special situations. Virial estimates for spheres and spheroids give the order of magnitude~\cite{Strittmatter1966}. Computed axisymmetric equilibria cease to exist above a certain mean ratio, which is different for different clouds: $0.126$, $0.17$, $0.12$ and $0.09$ in units of $1/\sqrt G$ have been given~\cite{MouschoviasSpitzer1976,Tomisaka1988}. Nakano and Nakamura~\cite{NakanoNakamura1978} studied a flat isothermal layer in a perpendicular field and found that small disturbances are stable if the mass per unit flux is below
+\begin{equation}\label{eq:muc}
+\muc=\frac1{2\pi\sqrt G}
+\end{equation}
+(Gaussian units). Shu and Li~\cite{ShuLi1997} showed that in a \emph{thin} disk with constant mass per flux $\lambda\muc$ the magnetic tension in the plane is exactly $-1/\lambda^2$ times the gravitational force, for every surface density. As far as we know there is no statement of this kind for a cloud with thickness, for a tangled field, or for a disturbance of finite size in three dimensions. The theorem for thin disks has served as a guide for thick clouds~\cite{Galli1999}, and measured mean values are compared with \eqref{eq:muc}~\cite{Crutcher2012}. It is commonly said that a cloud below the critical value never collapses while its flux is frozen in (for instance in~\cite{Tritsis2025}), but we know of no proof. That the distribution of the mass over the flux tubes matters, and not only the totals, was stressed by Mouschovias~\cite{Mouschovias1991}. In mathematics the existence of magnetic stars in equilibrium has been proved~\cite{FederbushLuoSmoller2014,JangStraussWu2019}, but no threshold.
+
+We show that \eqref{eq:muc} is the threshold for clouds with thickness, for tangled fields with finite mass per flux, and for disturbances of finite size. This means: strictly below it no cloud can collapse to a point while mass and flux move together and no energy is supplied (the class of motions is stated below and in Section~\ref{sec:time}); above it the magnetic and gravitational energy have no common lower bound, and an ideal thin disk does collapse. The proof is short. Along a field line one can count the mass per flux that has been passed. This defines a function $h$ with $\dv(h\BB)=4\pi G\rho$. Hence $-h\BB$ has the same divergence as the gravitational field, and by Thomson's principle the gravitational field has the least energy of all fields with this divergence. So the gravitational energy is at most the energy of $h\BB$, and this is at most the magnetic energy if $h$ is small enough, that is, if no line carries too much mass. The function $h$ moves with the gas, so the comparison holds at all times.
+
+\paragraph{Results.} Let $\lambda$ be the largest mass per flux over all field lines, in units of $\muc$ (the essential supremum: lines that carry no flux together do not count, Section~\ref{sec:setting}); $W\le0$ is the gravitational and $\EB$ the magnetic energy.
+\begin{itemize}[leftmargin=*]
+\item \emph{Energy.} Theorem~\ref{thm:static}: $|W|\le\lambda^2\EB$ for every isolated cloud with finite $\lambda$, whatever its shape, with an exact formula for the difference. More precisely, the energy of the field on each line counts with the square of the mass per flux of that line. Theorem~\ref{thm:outer} is the version for a cloud in a bounded outer field.
+\item \emph{All times.} Theorems~\ref{thm:time} and~\ref{thm:outertime}: if $\lambda<1$, no motion that carries mass and flux together, and in which energy is not supplied, gathers a positive mass in a point or on a curve of finite length as long as the solution exists. The pressure law is arbitrary, as long as the internal energy is not negative, and isothermal gas under an outer pressure is included; rotation, turbulence, viscosity, cooling and shocks are included. The map from first to later positions of the gas must be Lipschitz in both directions, or the motion a limit of such motions with common bounds. The mass within a distance $R$ of any point is at most $C\sqrt R$ with an explicit $C$. This $C$ does not depend on the Lipschitz constants of the map or on time. So mass cannot reach a point at the moment at which the motion ceases to be regular, either.
+\item \emph{Sharpness.} Theorem~\ref{thm:sharp}: for every $\lambda>1$ there are clouds whose magnetic and gravitational energy together decrease without limit when they contract with their field. Proposition~\ref{prop:disk}: a cold disk of zero thickness in a conducting medium without mass is an exact example of the motion. For $\lambda>1$ it collapses to a point in finite time, for $\lambda=1$ it can rest at every size but collapses if it is pushed inward, for $\lambda<1$ it cannot collapse even if it is pushed.
+\item \emph{A given distribution of mass.} Theorem~\ref{thm:iff}: for any given load of the lines of a uniform field that is deformed in a bounded region, the sum of the gravitational energy and the energy of the change of the field is bounded from below if and only if the lines above the threshold carry no flux.
+\item \emph{Filaments.} Theorem~\ref{thm:filament}: the exact limit of the mass per length of an isothermal filament that does not change along its length, under an outer pressure and with a magnetic field across it, for every distribution of the mass over the lines that allows a finite energy: strictly below it no collapse to a line is possible, strictly above it the energy has no lower bound. We compare it with 12 published equilibria.
+\item \emph{Pressure.} Theorem~\ref{thm:excess}: in gas with $P\sim\rho^{4/3}$ pressure can hold an excess of mass above the threshold; we give a sufficient condition. Proposition~\ref{prop:soft}: for $6/5<\gamma<4/3$ an excess that is small enough for the given energies at the start does not lead to collapse. Theorem~\ref{thm:layer} treats layers.
+\item \emph{Gas that slips through its field.} Theorem~\ref{thm:slip}: the energy inequality holds at each instant, however mass and flux have moved before. As long as the largest load of the lines stays below the threshold by a fixed margin, and the supplied energy stays bounded, no mass gathers in a point, whatever the slip. And we bound from below the part of a star that must have come from other field lines. For a polytrope of index $3/2$ that is held by its pressure alone and has burned at most its deuterium, as a model of the first young star in a cloud core with at most half the threshold on its lines, this bound is about half of the star. Here the energy $E_0$ at the start, the gravitational energy that the gas outside the star adds, and the term $C_1$ of the outer field in Theorem~\ref{thm:slip} must be small compared with the gravitational energy of the star; the magnetic energy need not be. The lines must not reconnect or lose flux.
+\item \emph{General relativity.} Theorem~\ref{thm:gr}: for an isolated cloud with regular data and $\lambda\le1-v_\perp/c$, where $v_\perp$ is the largest speed across the field, and for dust or ideal gas with adiabatic index $1<\Gamma\le2$, the total mass is at least the rest mass. For gas at rest this is the same constant; that it is the best one is not shown there.
+\end{itemize}
+
+Three limits of these statements should be clear from the start. The threshold concerns the \emph{largest} mass per flux over the lines, not the mean over a cloud. The theorems about motions, except Theorem~\ref{thm:slip}, assume a perfect conductor; ambipolar diffusion and reconnection can change $h$, and this is how stars can form from gas that is below the threshold. And being above the threshold does not mean that a given cloud must collapse, just as being below it does not mean that a cloud is stable: it may break up, but no piece can collapse to a point under the conditions above.
+
+\section{Mass per flux}\label{sec:setting}
+
+Let $\BB$ be a bounded Lipschitz field on $\R^3$ with $\dv\BB=0$, and $\Psi_s$ its flow, $\partial_s\Psi_s(\xx)=\BB(\Psi_s(\xx))$. It exists for all $s$ and preserves volume: for smooth $\BB$ this is Liouville's formula, and smoothing $\BB$ with a kernel changes $\Psi_s$ little on bounded sets. Let $\rho\ge0$ be integrable. The \emph{mass per flux} of the line through $\xx$ is
+\begin{equation}\label{eq:mu}
+\mu(\xx)=\int_{-\infty}^\infty\rho(\Psi_s(\xx))\dd s\in[0,\infty],\qquad \lambda=\frac{\esup\mu}{\muc}.
+\end{equation}
+Here $\dd s$ is arc length divided by $|\BB|$, so $\mu$ is the mass in a thin tube around the line divided by the flux of the tube. If a line crosses the gas several times, the contributions add. A closed line with gas on it has $\mu=\infty$. Nothing is assumed about the topology of the field.
+
+A \emph{loading function} is a bounded function $h$ with
+\begin{equation}\label{eq:h}
+\dv(h\BB)=4\pi G\rho
+\end{equation}
+in the weak sense.
+
+\begin{lemma}\label{lem:h}
+A loading function exists if and only if $\esup\mu<\infty$. The smallest possible value of $\esup|h|$ is $2\pi G\,\esup\mu=\sqrt G\,\lambda$. The function $h$ constructed in the proof satisfies $|h(\xx)|\le2\pi G\mu(\xx)$ on every line.
+\end{lemma}
+\begin{proof}
+Put $C=4\pi G$ and suppose first that $N=\esup\mu<\infty$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Take a Borel representative $\rho\ge0$. By Tonelli's theorem $\mu$ is measurable. The set $\{\mu\le N\}$ is invariant under $\Psi$, and its complement is a null set.
+\item On this set let $h(\xx)=\frac C2\big(\int_{-\infty}^0-\int_0^\infty\big)\rho(\Psi_s(\xx))\dd s$, and $h=0$ elsewhere. Then $|h|\le\frac C2\mu\le\frac C2N$ and
+\begin{equation}\label{eq:hline}
+h(\Psi_t(\xx))-h(\xx)=C\int_0^t\rho(\Psi_s(\xx))\dd s .
+\end{equation}
+\item For a test function $\varphi$, dominated convergence and the invariance of volume give
+\[
+\int h\,\BB\cdot\nabla\varphi=\lim_{t\to0}\int h\,\frac{\varphi\circ\Psi_t-\varphi}t=\lim_{t\to0}\int\frac{h\circ\Psi_{-t}-h}t\,\varphi=-C\int\rho\,\varphi .
+\]
+The last step is \eqref{eq:hline} and the continuity of $s\mapsto\rho\circ\Psi_s$ in $L^1$. This is \eqref{eq:h}.
+\end{enumerate}
+Now let $h$ be any loading function.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,resume]
+\item Test \eqref{eq:h} with $\varphi\circ\Psi_{-t}$, which is Lipschitz with compact support: $\frac{\mathrm d}{\mathrm dt}\int(h\circ\Psi_t)\varphi=C\int(\rho\circ\Psi_t)\varphi$. Integration in $t$ gives \eqref{eq:hline} for each $t$ and almost every $\xx$.
+\item Use this between $-n$ and $n$ for all integers $n$: $C\int_{-n}^n\rho(\Psi_s(\xx))\dd s\le2\esup|h|$ almost everywhere. Let $n\to\infty$. \qedhere
+\end{enumerate}
+\end{proof}
+
+Some theorems below start from a loading function $h$ and not from the lines. There $\lambda$ stands for $\esup|h|/\sqrt G$, also for fields that are not Lipschitz; by the lemma, the best choice of $h$ gives the $\lambda$ of \eqref{eq:mu} if $\BB$ is Lipschitz.
+
+\section{The energy inequality}\label{sec:static}
+
+The gravitational field is $\gv=-\nabla\Phi$ with $\Phi(\xx)=-G\int\rho(\mathbf y)\,|\xx-\mathbf y|^{-1}\dd\mathbf y$, so $\dv\gv=-4\pi G\rho$. The energies are
+\[
+W=-\frac1{8\pi G}\int|\gv|^2,\qquad \EB=\frac1{8\pi}\int|\BB|^2 .
+\]
+
+\begin{theorem}\label{thm:static}
+Let $\BB$ be as in Section~\ref{sec:setting} and in $L^2$, $0\le\rho\in L^1\cap L^{6/5}$, and let $\mu(\xx)$ be finite for almost every $\xx$ with $\rho(\xx)>0$. Then
+\begin{equation}\label{eq:weighted}
+|W|\le\frac1{8\pi}\int\frac{\mu(\xx)^2}{\muc^2}\,|\BB(\xx)|^2\dd\xx\le\lambda^2\EB .
+\end{equation}
+(If $\lambda=\infty$, only the first inequality has a content.) For every $\BB\in L^2$ with $\dv\BB=0$, Lipschitz or not, and every loading function $h$ with $\esup|h|=\sqrt G\,\lambda$,
+\begin{equation}\label{eq:static}
+8\pi G\,\big(\lambda^2\EB-|W|\big)=\int|\gv+h\BB|^2+\int(G\lambda^2-h^2)|\BB|^2\ \ge0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose first that $\mu$ is bounded.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item $\FF=-h\BB$ is in $L^2$ and $\dv\FF=-4\pi G\rho=\dv\gv$.
+\item By the Hardy--Littlewood--Sobolev inequality $\Phi$ is a limit of test functions in the norm $\nm{\nabla\,\cdot\,}_{L^2}$. Hence $\int\gv\cdot(\FF-\gv)=0$.
+\item So $\int h^2|\BB|^2=\int|\gv|^2+\int|\gv+h\BB|^2$. This is \eqref{eq:static}. With $|h|\le2\pi G\,\mu(\xx)$ from Lemma~\ref{lem:h} it gives \eqref{eq:weighted}.
+\item If $\mu$ is not bounded, let $\rho_k=\rho$ on the lines with $\mu\le k$ and $\rho_k=0$ on the others. Steps 1 to 3 hold for $\rho_k$. As $k\to\infty$, $\rho_k$ increases to $\rho$ and $|W(\rho_k)|\to|W(\rho)|$. \qedhere
+\end{enumerate}
+\end{proof}
+Only the field on lines that carry gas contributes to \eqref{eq:weighted}. The integral can be finite although $\lambda=\infty$: if $\BB$ is smooth and has a zero with an invertible derivative in gas of bounded density, and the lines pass it only once, the part of $\mu$ that comes from the neighbourhood of the zero grows at most like $\log(1/d)$ on lines at a distance $d$ from the lines that end in the zero, and its square times $|\BB|^2$ is integrable there.
+
+\paragraph{Clouds in an outer field.} Integrating \eqref{eq:h} over a large ball shows that the total mass is $M=\lim(4\pi G)^{-1}\int_{|\xx|=r}h\,\BB\cdot\nn$. So the hypotheses of Theorem~\ref{thm:static} need flux that reaches infinity; a field that falls off faster than $r^{-2}$, like that of a dipole, is excluded. Real clouds sit in the field of their surroundings. Let $\BB=\BB_{\mathrm{ext}}+\mathbf b$ with a bounded outer field, $|\BB_{\mathrm{ext}}|\le B_0$, and $\mathbf b\in L^2(\R^3)$, and put
+\[
+E_b=\frac1{8\pi}\int|\mathbf b|^2,\qquad C_\Phi=\sqrt{2\lambda}\,G^{3/4}B_0^{1/2}M^{3/2}=\frac{2GM^2}{R_\Phi},\qquad R_\Phi=\Big(\frac{2\sqrt G\,M}{\lambda B_0}\Big)^{1/2}.
+\]
+If $M,B_0>0$, $R_\Phi$ is the radius of the tube of a uniform field $B_0$ that carries the mass $M$ at the ratio $\lambda\muc$: $\pi R_\Phi^2B_0=M/(\lambda\muc)$. The constant $C_\Phi$ is meaningful, and zero, also for $M=0$ or $B_0=0$.
+
+\begin{theorem}\label{thm:outer}
+Let $\BB=\BB_{\mathrm{ext}}+\mathbf b$ as above, $\dv\BB=0$, $0\le\rho\in L^1\cap L^{6/5}$ with mass $M$, and let $h$ be a loading function with $\esup|h|=\sqrt G\,\lambda$. Then
+\begin{equation}\label{eq:outer}
+|W|\le\lambda^2E_b+C_\Phi .
+\end{equation}
+\end{theorem}
+The last term is a fixed number for a given cloud, the gravitational energy that belongs to the size $R_\Phi$. When the gas contracts beyond this size, $|W|$ and $E_b$ grow and the first term decides, with the same constant as before. The factor $\lambda^2$ cannot be improved for any $\lambda>0$: steps 1 to 6 in the proof of Theorem~\ref{thm:sharp} hold for every $\lambda>0$ and give clouds without an outer field for which $|W|/\EB$ is as close to $\lambda^2$ as we like. The constant $C_\Phi$ is not optimal. The proof cuts the potential at a level.
+\begin{proof}
+If $M=0$, then $W=0$ and nothing is to be shown; let $M>0$. Let $u=-\Phi>0$, so $\gv=\nabla u$. For $R>0$ let $\Omega=\{u>GM/R\}$ and $\varphi=(u-GM/R)_+$, so $\nabla\varphi=\gv$ on $\Omega$ and $0$ elsewhere. $\nm\cdot$ is the norm of $L^2$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Outside $\Omega$.} $\int_{\R^3\setminus\Omega}|\gv|^2=\int\nabla u\cdot\nabla\min(u,GM/R)=4\pi G\int\rho\min(u,GM/R)\le4\pi G^2M^2/R$.
+\item \emph{Size of $\Omega$.} The function $f=\min(uR/GM,1)$ is $1$ on $\Omega$ and by step 1 $\int|\nabla f|^2\le4\pi R$. Symmetric rearrangement does not increase this integral (apply it to $(f-\eta)_+$, whose support has finite volume, and let $\eta\to0$), and for a radial function that is $1$ on a ball of radius $r$ it is at least $4\pi r$. So $\Omega$ has at most the volume of a ball of radius $R$.
+\item \emph{Test function.} $\varphi$ has a support of finite volume, so it is in $H^1\cap L^1$, and it can be used in \eqref{eq:h}; a cut-off at the radius $n$ contributes at most $Cn^{-1}(B_0\nm\varphi_{L^1}+\nm{\mathbf b}\nm\varphi)\to0$. With $Y^2=\int_\Omega|\gv|^2$,
+\[
+Y^2=\int\gv\cdot\nabla\varphi=4\pi G\int\rho\,\varphi=-\int h\,\BB\cdot\nabla\varphi\le\sqrt G\,\lambda\Big(\nm{\mathbf b}\,Y+B_0\int_\Omega|\gv|\Big).
+\]
+\item \emph{The outer field.} $\int_\Omega|\gv|\le G\int\rho(\mathbf y)\int_\Omega\frac{\dd\xx}{|\xx-\mathbf y|^2}\dd\mathbf y\le4\pi GMR$, because among sets of given volume the inner integral is largest for a ball around $\mathbf y$.
+\item $Y^2\le pY+q$ implies $Y^2\le p^2+2q$. So $Y^2\le G\lambda^2\nm{\mathbf b}^2+8\pi G^{3/2}\lambda B_0MR$.
+\item Add step 1 and divide by $8\pi G$: $|W|\le\lambda^2E_b+\lambda\sqrt G\,B_0MR+GM^2/(2R)$. For $B_0>0$ take $R=R_\Phi/2$, for $B_0=0$ let $R\to\infty$. \qedhere
+\end{enumerate}
+\end{proof}
+Without the outer field step 3 shows more, because only the field in $\Omega$ enters there: inside \emph{every} equipotential surface the integral of $|\gv|^2/8\pi G$ is at most $\lambda^2$ times the magnetic energy inside.
+
+\paragraph{Zeros of the field and closed lines.} A line that comes close to a zero of $\BB$ stays there for a long time. If the density has a positive lower bound near the zero, $\mu$ exceeds every bound on such lines, so $\lambda=\infty$. Closed lines with gas have $\mu=\infty$. Statements for all times with $\lambda<1$ are about clouds whose field has no such places, for instance because its mean part is stronger than its fluctuations. For gas with stiff pressure Theorem~\ref{thm:excess} removes this restriction.
+
+\section{Motion}\label{sec:time}
+
+A perfectly conducting medium fills all of space; its density outside the cloud may be as small as we like. (In a true vacuum field lines can reconnect, and $h$ loses its meaning.) With velocity $\vv$,
+\begin{equation}\label{eq:ideal}
+\partial_t\rho+\dv(\rho\vv)=0,\qquad\partial_t\BB=\curl(\vv\times\BB).
+\end{equation}
+
+\begin{proposition}\label{prop:frozen}
+Let $X_t$ be the map that takes each particle from its position at time $0$ to that at time $t$, and suppose that it is Lipschitz with a Lipschitz inverse, $J=\det DX_t>0$. Let $\rho_0$ and $\BB_0$ be locally integrable, and let mass and flux be carried along:
+\[
+\rho_t(X_t(\mathbf a))=\frac{\rho_0(\mathbf a)}J,\qquad\BB_t(X_t(\mathbf a))=\frac{DX_t(\mathbf a)\,\BB_0(\mathbf a)}J .
+\]
+Let $h_t(X_t(\mathbf a))=h_0(\mathbf a)$. If $h_0$ is a loading function for $\rho_0,\BB_0$, then $h_t$ is one for $\rho_t,\BB_t$. In particular $\esup|h_t|=\esup|h_0|$. The same holds for the inverse map, so the smallest such number, $\sqrt G\,\lambda$, does not change.
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item For a test function $\varphi$ the function $\varphi^*=\varphi\circ X_t$ is Lipschitz with compact support, and $\nabla\varphi^*=DX_t^{\mathsf T}\,(\nabla\varphi)\circ X_t$.
+\item Hence $\int h_t\BB_t\cdot\nabla\varphi\dd\xx=\int h_0\BB_0\cdot\nabla\varphi^*\dd\mathbf a=-4\pi G\int\rho_0\varphi^*\dd\mathbf a=-4\pi G\int\rho_t\varphi\dd\xx$. \qedhere
+\end{enumerate}
+\end{proof}
+No derivative of $h$ appears. For smooth solutions of \eqref{eq:ideal} the two formulas for $\rho_t$ and $\BB_t$ are the integrated form of the equations.
+
+\paragraph{Shocks.} Consider a flow that is smooth between finitely many moving smooth surfaces, which have no edges and do not meet. Let the velocities and their gradients be bounded between the surfaces, and let each particle cross each surface at most once, with a normal velocity relative to the surface that is bounded, and bounded away from zero, on both sides. Then $X_t$ is Lipschitz in both directions on bounded intervals of time: between the surfaces its derivative and the inverse of its derivative grow at most exponentially, and at a crossing the derivative changes by the factor $1+[\vv]\otimes\nn/w_n$, where $[\vv]$ is the jump of the velocity and $w_n$ the relative normal velocity on the side from which the gas comes. This factor and its inverse are bounded. It is such that, by the jump conditions for mass and flux, the formulas for $\rho_t$ and $\BB_t$ continue to hold behind the shock. So the proposition covers such shocks, and also rotational discontinuities, which the gas crosses in the same way. More generally, all results below hold for every motion for which $X_t$ is Lipschitz in both directions and carries mass and flux. At a contact discontinuity with $B_n\ne0$ the velocity is continuous and nothing changes. At a tangential discontinuity the gas may slip. There $B_n=0$; if both sides are smooth up to the surface, the proof applies to each side by itself, and the surface does not contribute. What is not covered are flows for which $X_t$ ceases to be Lipschitz in both directions, for instance where shocks meet or particle paths cross: reconnection, and compression to infinite density.
+
+\begin{theorem}\label{thm:time}
+Let $\rho,\BB$ move as in Proposition~\ref{prop:frozen}, with a loading function $h_0$, $\esup|h_0|=\sqrt G\,\lambda$, and let $0\le\rho\in L^1\cap L^{6/5}$ and $\BB\in L^2$, $\dv\BB=0$, at each time, with kinetic energy $K\ge0$, internal energy $U\ge0$, and total energy $E=K+U+\EB+W\le E_0$ for $t\ge0$. Let $\lambda<1$. As long as the solution exists,
+\[
+K+U\le E_0,\qquad\EB\le\frac{E_0}{1-\lambda^2},\qquad|W|\le\frac{\lambda^2E_0}{1-\lambda^2},
+\]
+and the mass $M(A)$ in every compact set $A$ and the mass $M(R)$ in every ball of radius $R$ obey
+\[
+M(A)\le\Big(\frac{2\Capa(A)|W|}G\Big)^{1/2},\qquad M(R)\le\Big(\frac{2R|W|}G\Big)^{1/2}\le\lambda\Big(\frac{2E_0R}{(1-\lambda^2)G}\Big)^{1/2} .
+\]
+Here $\Capa(A)$ is the Newtonian capacity, which is $R$ for a ball of radius $R$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item By Theorem~\ref{thm:static}, $E_0\ge K+U+(1-\lambda^2)\EB$. This gives the first line.
+\item Let $\varphi\ge0$ be a test function, $\varphi\ge1$ on $A$. Then $4\pi G\,M(A)\le\int\gv\cdot\nabla\varphi\le(8\pi G|W|)^{1/2}\nm{\nabla\varphi}$.
+\item The infimum of $\nm{\nabla\varphi}^2$ is $4\pi\Capa(A)$, and $\Capa=R$ for a ball. \qedhere
+\end{enumerate}
+\end{proof}
+\begin{theorem}\label{thm:outertime}
+Let the cloud of Theorem~\ref{thm:outer} move with its field as in Proposition~\ref{prop:frozen}, with the same $B_0$ at all times and $E=K+U+E_b+W\le E_0$, $K\ge0$ and $U\ge0$. Then for all times, as long as the solution exists,
+\[
+K+U+(1-\lambda^2)E_b\le E_0+C_\Phi\quad(\lambda\le1),\qquad|W|\le\frac{\lambda^2}{1-\lambda^2}(E_0+C_\Phi)+C_\Phi\quad(\lambda<1),
+\]
+and the bounds of Theorem~\ref{thm:time} for the mass in a compact set and in a ball hold with this $|W|$.
+\end{theorem}
+\begin{proof}
+Insert \eqref{eq:outer} into $E\le E_0$. The bounds on the mass follow from steps 2 and 3 of the last proof.
+\end{proof}
+The energy $E_b$ of the change of the field is the right one: if $\BB_{\mathrm{ext}}$ does not depend on time, $\curl\BB_{\mathrm{ext}}=0$ and $\mathbf b\times(\vv\times\BB)$ falls off faster than $r^{-2}$, $\frac{\mathrm d}{\mathrm dt}E_b=-\int\vv\cdot(\curl\mathbf b\times\BB)/4\pi$ is minus the work of the magnetic force. The energy condition holds for ideal gas and also with viscosity, shocks and radiative cooling, which do not raise $E$, if nothing flows in from infinity. Steps 2 and 3 in the proof of Theorem~\ref{thm:time} hold for every compact set, so no mass gathers on a curve of finite length either.
+
+\paragraph{Isothermal gas.} Gas in dense clouds has a nearly constant temperature, because it exchanges heat with radiation. Let the temperature and the outer pressure $P_{\mathrm e}>0$ that holds the cloud be constant, let shocks dissipate energy, and let the cloud have a finite volume $V$, with a conducting medium without mass at the pressure $P_{\mathrm e}$ around it. Then the energy that does not grow contains in place of $U$ the free energy, measured from gas with the density $\rho_{\mathrm e}=P_{\mathrm e}/c_s^2$ at the surface,
+\[
+U_{\mathrm{iso}}=c_s^2\int\rho\ln\frac\rho{\rho_{\mathrm e}}+P_{\mathrm e}V\ \ge\ c_s^2M\ln\frac M{\rho_{\mathrm e}V}+P_{\mathrm e}V\ \ge\ c_s^2M .
+\]
+The first step is Jensen's inequality, the second the minimum over $V$. So $U_{\mathrm{iso}}\ge0$, and Theorems~\ref{thm:time} and~\ref{thm:outertime} hold with it. Without outer pressure isothermal gas can lower its free energy without limit by spreading, and the theorems do not apply.
+
+\paragraph{How much can gather in a star?} The theorems exclude collapse to a point, not the formation of a body of finite size. But they limit its mass. Take $\lambda=0.9$, $E_0=0$ and $R_\Phi=0.1$ parsec. Then $|W|\le10.6\,GM^2/R_\Phi$ at all times, and a ball with the radius of the Sun never holds more than $0.22$ percent of the mass of the cloud.
+
+\paragraph{Fragmentation without collapse.} The theorem does not say that a cloud below the threshold is stable. Straight flux tubes can change places without bending the field, and gravity gains if heavy tubes gather. Hanawa, Kudoh and Tomisaka~\cite{HanawaKudohTomisaka2017} found this instability in filaments with a perpendicular field, for every field strength when the field lines are free to move far away. They argued that it is not likely to lead to dynamical collapse. Theorem~\ref{thm:outertime} confirms this for disturbances of every size, for clouds of finite mass: below the threshold a cloud may break into pieces, and none of the pieces can collapse to a point.
+
+\paragraph{Irregular motions.} The bounds of Theorems~\ref{thm:time} and~\ref{thm:outertime} for $K$, $U$, the magnetic energy, $|W|$ and $M(R)$ contain only $E_0$, $\lambda$, $M$ and $B_0$. So the bound for $M(R)$ also holds for every weak limit of the densities of such motions at a given time, with common values of these numbers, however irregular the limit is. A turbulent flow without a Lipschitz map is covered if it can be approximated in this way with its flux frozen in; other weak solutions are not treated.
+
+\paragraph{What is not excluded.} Sheets, an infinite density that carries no mass, and a breakdown of the smooth solution are possible.
+
+\section{The constant cannot be improved}\label{sec:sharp}
+
+\begin{theorem}\label{thm:sharp}
+For every $\lambda>1$ there are a smooth $\rho\ge0$ with compact support and a smooth, bounded Lipschitz field $\BB\in L^2$ with $\dv\BB=0$, whose largest mass per flux is $\lambda\muc$ and for which $\EB+W<0$. The contracted states $a^{-3}\rho(\xx/a)$, $a^{-2}\BB(\xx/a)$ have the same mass per flux, and $\EB+W\to-\infty$ as $a\to0$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Let $\varsigma\ge0$, not zero, be a smooth surface density with compact support on the plane $z=0$, $\gv_0$ its gravitational field, and $\BB_0=-\operatorname{sgn}(z)\,\gv_0/\sqrt G$.
+\item On both sides of the plane $B_{0,z}=2\pi\sqrt G\,\varsigma$. So $\dv\BB_0=0$. Moreover $\BB_0\in L^2$, $B_{0,z}>0$ for $z\ne0$, and $\EB(\BB_0)=|W(\varsigma)|=:A>0$.
+\item Let $\BB_\eps$ be $\BB_0$ smoothed with a nonnegative kernel of width $\eps$. It is smooth, bounded and Lipschitz, $\dv\BB_\eps=0$, $B_{\eps,z}>0$, and $\EB(\BB_\eps)\to A$.
+\item Let $f_\eps(z)$ be smooth and nondecreasing, $-1$ for $z\le-\eps$ and $1$ for $z\ge\eps$. Let $0\le\chi(x,y)\le1$ be smooth with compact support and $\chi=1$ near the support of $\varsigma$. Put
+\[
+\rho_\eps=\frac\lambda{4\pi\sqrt G}\,\chi\,f_\eps'(z)\,B_{\eps,z} .
+\]
+\item Along a line $\dd z/\dd s=B_{\eps,z}>0$. Hence $\mu=\frac\lambda{4\pi\sqrt G}\int\chi f_\eps'\dd z\le\lambda\muc$. Over a ball on which $\varsigma>0$ the slope of the lines is bounded, so they move sideways by $O(\eps)$ while they cross the layer, and for small $\eps$ equality holds on an open tube of lines.
+\item $B_{0,z}$ is continuous across the plane, so $B_{\eps,z}\to2\pi\sqrt G\,\varsigma$ uniformly for $|z|\le\eps$, and $\rho_\eps$ tends to the surface density $\lambda\varsigma$. The column densities are bounded and $1/|\xx'-\mathbf y'|$ is integrable in the plane, so $W(\rho_\eps)\to-\lambda^2A$ and $\EB+W\to(1-\lambda^2)A<0$.
+\item The substitution $\xx\to a\xx$ leaves $\mu$ unchanged and multiplies both energies by $1/a$. \qedhere
+\end{enumerate}
+\end{proof}
+For a pressure law $P\sim\rho^\gamma$ with $1<\gamma<4/3$ the internal energy of the contracted states grows only like $a^{-3(\gamma-1)}$, and for isothermal gas like $\log(1/a)$, so the total energy also tends to $-\infty$. These are contracting sequences of states, not motions that a given cloud must follow. But there are clouds that do follow such a sequence.
+
+\begin{proposition}\label{prop:disk}
+Let $0<\lambda<\infty$. Let a cold disk of zero thickness in the plane $z=0$ have the mass $M>0$, the radius $a$ and the surface density $\varsigma=\frac{3M}{2\pi a^2}\big(1-r^2/a^2\big)^{1/2}$ at the distance $r<a$ from its centre. Let $\gv$ be its gravitational field and $\BB=-\operatorname{sgn}(z)\,\gv/(\sqrt G\,\lambda)$. All lines through the disk have the mass per flux $\lambda\muc$. In a conducting medium without mass (the limit of a large Alfv\'en speed outside the disk) the disk and its field move exactly by a change of scale, $X_t(\xx)=\xx\,a(t)/a(0)$, with
+\begin{equation}\label{eq:disk}
+\ddot a=-\frac k{a^2},\qquad k=\frac{3\pi}4\Big(1-\frac1{\lambda^2}\Big)GM .
+\end{equation}
+For $\lambda>1$ a disk that starts at rest collapses to a point in the finite time $\frac\pi2\big(a(0)^3/2k\big)^{1/2}$. For $\lambda=1$ it can be at rest with every radius, but if it is pushed inward it shrinks to a point with constant speed. For $\lambda<1$ its radius has a positive lower bound for every first velocity.
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item On both sides of the disk $B_z=2\pi\sqrt G\,\varsigma/\lambda$. So $\dv\BB=0$ and the mass per flux is $\varsigma/B_z=\lambda\muc$. The change of scale takes $\BB$ to $a^{-2}\BB_1(\xx/a)$, with $\BB_1$ the field for $a=1$, and this is again the field of the disk of radius $a$. So flux is frozen in.
+\item Off the plane $\curl\BB=0$, and there is no force on the medium. On the plane outside the disk $B_z=0$ and the field changes its sign, so the pressure is the same on both sides and there is no force either.
+\item On the disk the forces perpendicular to the plane cancel by symmetry. In the plane the tension per area is $\frac1{4\pi}B_z\,[B_r]=-\frac1{4\pi}\,\frac{2\pi\sqrt G\,\varsigma}\lambda\,\frac{2g_r}{\sqrt G\,\lambda}=-\frac{\varsigma g_r}{\lambda^2}$. This is the theorem of Shu and Li~\cite{ShuLi1997}: the acceleration is $(1-\lambda^{-2})g_r$.
+\item The disk is the limit of flat homogeneous spheroids, so $g_r=-\frac{3\pi}4\,GM\,r/a^3$. The acceleration is proportional to $r$, and all parts of the disk obey \eqref{eq:disk}.
+\item $\frac12\dot a^2-k/a$ is constant. For $k>0$ and $\dot a(0)=0$ this gives the time of collapse. For $k=0$ the speed $\dot a$ is constant. For $k<0$ it bounds $1/a$. This is also the conservation of $K+\EB+W$, because $K=M\dot a^2/5$, $W=-\frac{3\pi}{10}GM^2/a$ and $\EB=|W|/\lambda^2$, and no energy passes through a sphere of radius $R\to\infty$: $\vv$ grows like $R$, but $|\BB|^2$ falls like $R^{-4}$. \qedhere
+\end{enumerate}
+\end{proof}
+The energy inequality and the bounds of Theorem~\ref{thm:time} hold for such disks as well, with the loading function $h=\sqrt G\,\lambda\operatorname{sgn}z$: their proofs need only a mass distribution, possibly on a surface, for which $|W|$ is finite and \eqref{eq:h} holds. So for this one-parameter family of clouds the constant $\muc$ separates collapse from its opposite, and the condition $\lambda<1$ in Theorem~\ref{thm:time} cannot be replaced by $\lambda\le1$ for such disks. The example is exact for zero thickness only. For other clouds above the threshold pressure, rotation or an uneven load of the lines can prevent collapse. The next section treats a given distribution of mass over the lines.
+
+
+\section{When is the energy bounded below?}\label{sec:iff}
+
+Theorem~\ref{thm:sharp} gives examples above the threshold. For clouds in a uniform outer field more is true: whether gravity can release energy without limit depends only on how the mass is distributed over the field lines, and the answer is sharp.
+
+Let $B_0>0$, and let $m(\boldsymbol\xi)\ge0$ be integrable on the plane; it need not be bounded. The class $\mathcal C(m)$ consists of all states $(\rho,\BB)$ of the following kind. $\BB$ is the image of the uniform field $B_0\ez$ under a smooth deformation of $\R^3$ that is the identity outside a bounded set, with the field frozen in. $0\le\rho\in L^1\cap L^{6/5}$ is any density whose mass per flux on the line that comes from the vertical line over $\boldsymbol\xi$ is $m(\boldsymbol\xi)$: the gas may slide along its line. All states have the mass $M=B_0\int m$. $E_b$ is the energy of $\BB-B_0\ez$, as in Theorem~\ref{thm:outer}.
+
+\begin{theorem}\label{thm:iff}
+The energy $E_b+W$ is bounded below on $\mathcal C(m)$ if and only if $m\le\muc$ almost everywhere. If it is bounded below, then
+\[
+E_b+W\ge-\sqrt2\,G^{3/4}B_0^{1/2}M^{3/2}.
+\]
+\end{theorem}
+\begin{proof}
+If $m\le\muc$, take $\lambda\le1$ in \eqref{eq:outer} and note that the constant there is $(2\lambda)^{1/2}G^{3/4}B_0^{1/2}M^{3/2}$. Now let $m>\muc$ on a set of positive area. We squeeze a thin bundle of these lines. $w$ is the distance from the $z$ axis and $r=|\xx|$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item There are numbers $\Lambda_1>\lambda_1>1$ such that $S=\{\lambda_1\muc\le m\le\Lambda_1\muc\}$ has positive area. Let the origin be a point of density of $S$, and let $\theta(\delta)$ be the share of the disk $|\boldsymbol\xi|<\delta$ that is not in $S$. Then $\theta(\delta)\to0$ as $\delta\to0$.
+\item Fix a smooth round profile $p\ge0$, positive inside the unit disk and zero outside, with $2\pi\sqrt G\int p=1$, and let $A_p$ be the gravitational energy $|W|$ of the sheet with surface density $p$. The disk $|\boldsymbol\xi|<\delta$ carries the flux $\Psi=\pi\delta^2B_0$. For $a<\delta/2$ let $\BB_a=-\operatorname{sgn}(z)\,\gv_a/\sqrt G$, where $\gv_a$ is the gravitational field of the sheet $\Psi a^{-2}p(\xx'/a)$. As in the proof of Theorem~\ref{thm:sharp}, $\dv\BB_a=0$, $B_{a,z}\ge0$, the flux is $\Psi$ and the energy is $\Psi^2A_p/a$.
+\item Let $\psi_a(w,z)$ be the flux of $\BB_a$ through the disk of radius $w$ at height $z$, divided by $2\pi$, and $\psi_0=B_0w^2/2$ the same for the uniform field. An element of the sheet sends the largest flux through this disk if it lies on the axis. Hence $\psi_a\le\frac{\Psi}{2\pi}(1-|z|/r)$. Since $r^2(1+|z|/r)\ge\delta^2$ for $r\ge\delta$, we have $\psi_0\ge\psi_a$ there.
+\item Let $\chi(r)$ increase smoothly from $0$ at $r=2\delta$ to $1$ at $r=3\delta$, and let $\BB$ be the axisymmetric field without rotation about the axis that belongs to $\psi=(1-\chi)\psi_a+\chi\psi_0$. Then
+\[
+B_z=\frac1w\,\partial_w\psi=(1-\chi)B_{a,z}+\chi B_0+\frac{\chi'(r)}r\,(\psi_0-\psi_a)\ge0,
+\]
+with equality only on the plane $z=0$ for $a\le w\le2\delta$.
+\item Smooth $\BB$ with a kernel that is nonnegative, depends only on the distance, has the integral $1$ and vanishes outside a ball of radius $\eps=\nu a$, $\nu$ small. Then $B_z>0$ everywhere, so $z$ increases along each line. By the symmetry $z\to-z$ each line returns to the vertical line on which it started. So the map from $\xx$ to the pair (starting line $\boldsymbol\xi(\xx)$, height $z$) is the inverse of a smooth deformation that is the identity outside a bounded set, and by conservation of flux $\BB$ is the image of $B_0\ez$. From here on lines and labels are those of this smoothed field.
+\item $E_b\le\Psi^2A_p/a+C$ with $C$ independent of $a$ and $\eps$. Smoothing does not increase the energy, the mixed term is at most $B_0\int_{r<3\delta}|\BB_a|\le C\,\Psi B_0\delta$, and the fields in $2\delta<r<3\delta$ are bounded.
+\item \emph{Units of $a$.} For $r<2\delta-\eps$ the field is $\Psi a^{-2}$ times a field of $\xx/a$ that depends only on $\nu$, and so is the map from the points of the layer $|z|<\eps$ to the labels $\boldsymbol\xi/\delta$: the field is axisymmetric, so $\pi B_0|\boldsymbol\xi|^2$ is the flux through the disk of radius $w$ at the height $z$, that is, $|\boldsymbol\xi|^2/\delta^2$ is this flux divided by $\Psi$. Since $p>0$ inside the disk, all lines with $|\boldsymbol\xi|<(1-\sigma)\delta$ cross this layer within the distance $a$ from the axis, where $\sigma=\sigma(\nu)\to0$ as $\nu\to0$.
+\item \emph{Gas.} Put the gas of the lines in $S$ with $|\boldsymbol\xi|<(1-\sigma)\delta$ into this layer: $\rho=\frac12m(\boldsymbol\xi(\xx))f_\eps'(z)B_z$ with $f_\eps$ as in Theorem~\ref{thm:sharp}. Fix a density $\rho_*>0$. On every other line put the gas with the density $\rho_*$ at the heights between $5\delta$ and $5\delta+B_0m(\boldsymbol\xi)/\rho_*$, where the field is uniform. This part does not depend on $a$, and its volume is at most $M/\rho_*$. Gravity only attracts, so $W$ is at most the energy of the first part with $m$ replaced by $\lambda_1\muc$. If all lines with $|\boldsymbol\xi|<(1-\sigma)\delta$ took part, this energy would be $-\frac{\Psi^2}a(\lambda_1^2A_p+o(1))$ as $\nu\to0$, as in step 6 of the proof of Theorem~\ref{thm:sharp}. Those among them that are not in $S$ have at most the flux $\theta(\delta)\Psi$, so in this comparison they carry at most the mass $\lambda_1\muc\,\theta(\delta)\Psi$. The column densities are bounded, so the potential is bounded in units of $a$, and leaving these lines out changes the energy by at most $C\theta(\delta)\Psi^2/a$. Neither $C$ nor the term $o(1)$ depends on $a$ or $\delta$. Hence
+\[
+E_b+W\le-\frac{\Psi^2}a\Big((\lambda_1^2-1)A_p-C\,\theta(\delta)-o(1)\Big)+C(\delta,B_0).
+\]
+\item Choose first $\delta$, then $\nu$ so small that the bracket is positive, and keep both fixed. Let $a\to0$. \qedhere
+\end{enumerate}
+\end{proof}
+With a pressure law $P\sim\rho^\gamma$, $1<\gamma<4/3$, the internal energy of these states grows only like $a^{-3(\gamma-1)}$, because the gas outside the bundle has the fixed density $\rho_*$, and the free energy of isothermal gas only like $\ln(1/a)$, also with an outer pressure, because the volume is bounded. So the result is the same. The theorem is a statement about energy. It does not say that a given cloud above the threshold collapses. A bundle of lines above the threshold, however thin, makes the energy unbounded, but then only the mass of this bundle need take part.
+
+\paragraph{Comparison with computed clouds.} That the central lines decide was seen in computed equilibria of isothermal clouds under an outer pressure. Tomisaka, Ikeuchi and Nakamura~\cite{Tomisaka1988} followed three distributions of the mass over the lines. In a strong field the largest mass has a mean mass per flux of about $0.17$, $0.12$ and $0.09$, in units of $1/\sqrt G$, but on the central line the three values are nearly the same, $0.17$ to $0.18$. The fit of Mouschovias and Spitzer~\cite{MouschoviasSpitzer1976} to clouds that start as uniform spheres has the mean value $0.126$, which is $0.19$ on the central line. Theorem~\ref{thm:iff} shows why the lines with the most mass count, and the exact threshold is $1/2\pi=0.159$. The computed values lie about 7 to 19 percent above it. In these clouds pressure carries a part of the weight. The theorem is about the energy; it does not say where a branch of equilibria ends.
+
+\section{Filaments: the exact critical mass per length}\label{sec:filaments}
+
+In interstellar clouds most dense gas is found in filaments, often with the magnetic field across them. For a filament isothermal gas is the critical case. Without a field there is an exact limit for the mass per length, $2c_s^2/G$, with the sound speed $c_s$~\cite{Ostriker1964}. With a field across the filament only fits to computed equilibria are known~\cite{Tomisaka2014,HanawaTomisaka2015,KashiwagiTomisaka2021}. We determine the limit exactly, for every distribution of the mass over the field lines that allows a finite energy at all: it is a strict criterion for the energy. Strictly below the limit, and under an outer pressure, the energy is bounded below and collapse to a line is excluded. Strictly above it the energy has no lower bound. Equality is open.
+
+\paragraph{Setting.} Nothing changes along the filament, and all quantities are per unit length. The mass per length is finite and $c_s>0$. Densities and lengths under a logarithm are measured in fixed units $\rho_*$ and $\ell_*$, which change the energy of a given mass only by a constant. In the plane $\xx=(x_1,x_2)$ let $\BB=B_0\mathbf e_2+\mathbf b$ with $\mathbf b\in L^2$ and flux function $\psi$, $B_1=-\partial_2\psi$, $B_2=\partial_1\psi$. The field is the image of the uniform field $B_0\mathbf e_2$, $B_0>0$, under a map of the plane that is Lipschitz in both directions, with the flux frozen in. So $\psi$ is continuous, every line runs to infinity at both ends, and it is labelled by its value of $\psi$. The load of the lines is given by an integrable function $\mu\ge0$ of the label, the mass per flux: a \emph{bundle}, that is, an interval $I$ of labels, has the flux $|I|$ per length and carries the mass
+\[
+m(I)=\int_I\mu(q)\dd q
+\]
+per length. So no single line carries a finite mass. Along its line the gas may be distributed in any way. A motion of the kind considered in Section~\ref{sec:time}, also with shocks, stays in this class and changes neither $|I|$ nor $m(I)$. $A$ is the area of the cloud, the set where $\rho>0$, and $P_{\mathrm e}$ is the pressure outside it. The energy that isothermal motion does not increase is the sum of the kinetic energy and
+\[
+F=c_s^2\int\rho\ln\frac\rho{\rho_*}+P_{\mathrm e}A+E_b+W,\qquad E_b=\frac1{8\pi}\int|\mathbf b|^2,\qquad W=G\iint\rho(\xx)\rho(\mathbf y)\ln\frac{|\xx-\mathbf y|}{\ell_*} .
+\]
+We consider states for which all these terms are finite, that is, the integrals converge absolutely. There are such states if and only if, in fixed units for $\mu$ and $q$,
+\begin{equation}\label{eq:load}
+\int\mu(q)\big(\ln_+\mu(q)+\ln_+|q|\big)\dd q<\infty
+\end{equation}
+(Appendix~\ref{app:filament}). This is a weak condition; every bounded load of a bounded set of lines satisfies it. We assume it from here on.
+
+\begin{theorem}\label{thm:filament}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Let $P_{\mathrm e}>0$ and suppose that every bundle $I$ with $m(I)>0$ satisfies
+\begin{equation}\label{eq:bundle}
+G\,m(I)^2<\frac{|I|^2}{4\pi^2}+2c_s^2\,m(I).
+\end{equation}
+Then $F$ is bounded below. If the kinetic energy plus $F$ stays below a constant during such a motion, then, as long as it exists, for every $\eta>0$ there is a radius $r>0$ such that at no time a disk of radius $r$ holds the mass $\eta c_s^2/G$ per length. The filament cannot collapse to a line, nor can any part of it.
+\item Let $P_{\mathrm e}\ge0$. If $G\,m(I)^2>|I|^2/(4\pi^2)+2c_s^2m(I)$ for one bundle, then $F$ has no lower bound: $F\to-\infty$ if this bundle, with most of its gas, is squeezed to a line.
+\end{enumerate}
+\end{theorem}
+The condition can be written as
+\begin{equation}\label{eq:mcrit}
+m(I)<\frac{c_s^2}G\left[1+\Big(1+\frac{G|I|^2}{4\pi^2c_s^4}\Big)^{1/2}\right]\qquad\text{for every bundle }I .
+\end{equation}
+Without a field this is $m<2c_s^2/G$. Without pressure it is $m(I)<\muc|I|$, the threshold of the earlier sections. If the gas fills one bundle of lines, all with the same mass per flux, only the whole filament counts. With $m_{\mathrm{th}}=2c_s^2/G$ and $m_f=\muc f$, where $f$ is the flux of this bundle per length, the critical mass per length is
+\begin{equation}\label{eq:uniform}
+m_{\mathrm{crit}}=\frac{m_{\mathrm{th}}}2+\Big(\frac{m_{\mathrm{th}}^2}4+m_f^2\Big)^{1/2}.
+\end{equation}
+For $c_s=190$\,m\,s$^{-1}$ (about 10\,K) $m_{\mathrm{th}}\simeq16.8\,M_\odot\,\mathrm{pc}^{-1}$, and a strip of width 1\,pc in a field of 10\,$\mu$G gives $m_f\simeq29.5\,M_\odot\,\mathrm{pc}^{-1}$.
+
+\paragraph{Idea of the proof.} In two dimensions pressure, field and gravity all depend on the logarithm of the scale. A clump of mass $m$ that is squeezed by a factor $e$ costs $2c_s^2m$ of thermal and $|I|^2/4\pi^2$ of magnetic energy, where $I$ is the bundle that passes through it, and gains $Gm^2$. The magnetic term comes from the flux: all lines of $I$ cross a circle around the clump at least twice, so the field on the circle has a least energy. Condition \eqref{eq:bundle} says that the balance is positive for every clump. The difficulty is that a cloud can have many clumps of different sizes, and the same field energy must not be counted for two of them. Appendix~\ref{app:filament} shows that this does not happen, apart from a bounded number of scales. For part (b) one squeezes the bundle; the same three terms appear with equality.
+
+\paragraph{Comparison with computed equilibria.} Kashiwagi and Tomisaka~\cite{KashiwagiTomisaka2021} computed equilibria for the mass distribution of a uniform cylinder in a uniform field. The bundle between the labels $s_1$ and $s_2$, in units of half the flux, $f_{\mathrm{cl}}=f/2$, then holds the share $q=\frac1\pi\big[s\sqrt{1-s^2}+\arcsin s\big]_{s_1}^{s_2}$ of the mass, and the critical mass is the minimum over all bundles of the right-hand side of \eqref{eq:mcrit} divided by $q$. Table~\ref{tab:filament} and Figure~\ref{fig:filament} compare it with the largest masses that they found for a nearly isothermal gas, $P\propto\rho^{0.99}$. All 12 computed masses lie below the exact limit, by 3 to 9 percent. A gap of this size is expected, because the pressure law is slightly softer than isothermal and the central density in the computations is at most $10^3$ times the density at the surface. Without a field the same authors find $23.2$ in the units of the table, which is 92 percent of the exact value $8\pi$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=0.52\textwidth,xmin=0,xmax=5.5,ymin=0,ymax=5.6,
+  xlabel={magnetic flux per length, $m_f/m_{\mathrm{th}}$},ylabel={mass per length, $m/m_{\mathrm{th}}$},
+  legend pos=south east,legend cell align=left,legend style={font=\small,draw=none,fill=none},axis lines=left,tick align=outside]
+\addplot[blue!65!black,very thick] coordinates {
+    (0.000,1.0000) (0.100,1.0099) (0.200,1.0385) (0.300,1.0828) (0.400,1.1391) (0.500,1.2040) (0.600,1.2749) (0.700,1.3499)
+    (0.800,1.4278) (0.900,1.5077) (1.000,1.5890) (1.100,1.6713) (1.200,1.7543) (1.300,1.8378) (1.400,1.9217) (1.500,2.0059)
+    (1.600,2.0903) (1.700,2.1748) (1.800,2.2594) (1.900,2.3441) (2.000,2.4288) (2.250,2.6405) (2.500,2.8520) (2.750,3.0633)
+    (3.000,3.2743) (3.250,3.4849) (3.500,3.6951) (3.750,3.9050) (4.000,4.1146) (4.250,4.3238) (4.500,4.5327) (4.750,4.7413)
+    (5.000,4.9496) (5.250,5.1577) (5.500,5.3654)
+};
+\addlegendentry{exact limit, uniform cylinder}
+\addplot[only marks,mark=*,mark size=2.1pt,orange!85!black] coordinates {
+    (0.2251,0.9510) (0.3174,1.0186) (0.4502,1.0679) (0.6370,1.2366) (0.7112,1.2939) (1.0061,1.5132)
+    (1.1254,1.6305) (1.4225,1.8709) (1.5913,2.0189) (2.0122,2.3372) (3.5562,3.6355) (5.0418,4.7945)
+};
+\addlegendentry{computed equilibria~\cite{KashiwagiTomisaka2021}}
+\addplot[black!55,dashed,thick,domain=0:5.5,samples=2] {0.754*x+0.83};
+\addlegendentry{fit in use~\cite{Tomisaka2014}}
+\addplot[blue!65!black,densely dotted,thick,domain=0:4.95,samples=60] {0.5+sqrt(0.25+x*x)};
+\addlegendentry{exact limit, equal mass per flux}
+\node[font=\small] at (axis cs:1.35,3.9) {energy without lower bound};
+\node[font=\small] at (axis cs:4.1,2.45) {no collapse to a line};
+\end{axis}
+\end{tikzpicture}
+\caption{Critical mass per length of an isothermal filament with a magnetic field across it. Both axes are in units of the limit without a field, $m_{\mathrm{th}}=2c_s^2/G$; $m_f=\muc f=f/(2\pi\sqrt G)$ with the flux per length $f$. The full curve and the points are for the mass distribution of a uniform cylinder in a uniform field, the dotted curve is Eq.~\eqref{eq:uniform}, for one bundle of lines with equal mass per flux. For isothermal gas under an outer pressure $P_{\mathrm e}>0$ no collapse to a line is possible below the full curve, and above it the energy has no lower bound (Theorem~\ref{thm:filament}). The curve is a limit for the energy; the points are the largest masses of computed equilibria with $P\propto\rho^{0.99}$.}\label{fig:filament}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Largest mass per length of computed equilibria (\cite{KashiwagiTomisaka2021}, Table 2, column $N=-100$) and the exact limit of Theorem~\ref{thm:filament}, in units of $c_s^2/(4\pi G)$. $f_{\mathrm{cl}}$ is half the flux per length, in units of $c_s^2(2/G)^{1/2}$; the limit is computed for the printed values.}\label{tab:filament}
+\small
+\begin{tabular}{rrrr@{\hspace{3em}}rrrr}
+\toprule
+$f_{\mathrm{cl}}$ & computed & limit & ratio & $f_{\mathrm{cl}}$ & computed & limit & ratio\\
+\midrule
+1.00 & 23.90 & 26.35 & 0.91 & 5.00 & 40.98 & 42.53 & 0.96\\
+1.41 & 25.60 & 27.44 & 0.93 & 6.32 & 47.02 & 48.77 & 0.96\\
+2.00 & 26.84 & 29.42 & 0.91 & 7.07 & 50.74 & 52.35 & 0.97\\
+2.83 & 31.08 & 32.73 & 0.95 & 8.94 & 58.74 & 61.30 & 0.96\\
+3.16 & 32.52 & 34.14 & 0.95 & 15.8 & 91.37 & 94.06 & 0.97\\
+4.47 & 38.03 & 40.06 & 0.95 & 22.4 & 120.5 & 125.27 & 0.96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fit that is in use, $0.24\,f_{\mathrm{cl}}/\sqrt G+1.66\,c_s^2/G$ (\cite{Tomisaka2014}, as quoted in~\cite{KashiwagiTomisaka2021}), was made for this mass distribution. The exact limit for a strong field is $0.25\,f_{\mathrm{cl}}/\sqrt G$, set by the central lines, which carry $4/\pi$ times the mean mass per flux. For a weak field it is $2c_s^2/G$. For other distributions \eqref{eq:mcrit} replaces the fit.
+
+\paragraph{Earlier estimates.} A virial estimate for the whole filament with a uniform field inside~\cite{Tomisaka2014} leads to \eqref{eq:mcrit} for the whole filament with $f_{\mathrm{cl}}^2/8$ in place of $f_{\mathrm{cl}}^2/\pi^2$. For a thin filament with constant mass per flux Hanawa and Tomisaka~\cite{HanawaTomisaka2015} found the magnetic term of \eqref{eq:bundle}, with $c_s^2$ in place of $2c_s^2$. They point out this difference; it comes from the neglect of the thickness, which contributes to pressure and gravity at the same order.
+
+\paragraph{What is not covered.} The theorem is about states that do not change along the filament. Below the limit a filament can still break up along its length~\cite{HanawaKudohTomisaka2017}. A field component along the filament only adds energy, so (a) remains true.
+
+\section{Pressure: how much excess mass can be held}\label{sec:pressure}
+
+Some lines may carry too much mass: a central bundle, lines near a zero of the field, closed lines, or gas without a field. Then pressure must help. It need not hold the whole cloud. We give a sufficient condition in which only the mass counts that lies above a reference ratio $\lambda_1\muc$ on each line. The number $\lambda_1<1$ can be chosen freely.
+
+Let the internal energy satisfy $U\ge3\kappa\int\rho^{4/3}$ at all times, with a number $\kappa>0$. A fixed multiple of $M$ may be added to $U$ and to $E_0$ for this, since $M$ does not change. Radiation pressure at fixed entropy is of this kind, with $P=\kappa\rho^{4/3}$, and so are cold degenerate electrons at every density, with the $\kappa$ of the relativistic limit, if their rest energy is counted in $U$: the energy of an electron with momentum $p$ is at least $pc$. Gas that is held by radiation or heat and cools without limit does not keep this property. Let $M_{\mathrm{Ch}}$ be the largest mass that such an energy can hold without a field, that is, the largest $M$ for which $|W(\rho)|\le3\kappa\int\rho^{4/3}$ whenever $\int\rho=M$. Now take any $\rho$. The density $\rho(\xx/s)$ has the mass $s^3\int\rho$, its gravitational energy is $s^5W(\rho)$, and the integral of its power $4/3$ is $s^3\int\rho^{4/3}$. With $s^3=M_{\mathrm{Ch}}/\int\rho$ this gives
+\begin{equation}\label{eq:chandra}
+|W(\rho)|\le\Big(\frac{\int\rho}{M_{\mathrm{Ch}}}\Big)^{2/3}3\kappa\int\rho^{4/3}\qquad\text{for all }\rho\ge0 .
+\end{equation}
+$M_{\mathrm{Ch}}$ is the mass of the polytrope of index 3, about $4.555\,(\kappa/G)^{3/2}$~\cite[Eq.~(8), in other units]{LiebYau1987ApJ}; for degenerate electrons it is the Chandrasekhar mass.
+For a number $0<\lambda_1<1$ let $\vartheta=1$ where $\mu=0$, $\vartheta=0$ where $\mu=\infty$, and otherwise
+\[
+\vartheta(\xx)=\min\Big(1,\frac{\lambda_1\muc}{\mu(\xx)}\Big).
+\]
+Put
+\[
+M_2=\int(1-\vartheta)\rho,\qquad q=\Big(\esup(1-\vartheta)\Big)^{4/3}\Big(\frac{M_2}{M_{\mathrm{Ch}}}\Big)^{2/3}.
+\]
+$M_2$ is the \emph{excess mass} above $\lambda_1\muc$: what remains of the mass when each line is allowed to keep the ratio $\lambda_1\muc$. For a moving cloud let $\BB$ be bounded and Lipschitz at the time $0$. Behind a shock it need not be Lipschitz. So we take $\vartheta$ at the time $0$ and let the motion carry it, $\vartheta_t(X_t(\mathbf a))=\vartheta_0(\mathbf a)$. Then $M_2$ and $q$ do not change in time.
+
+\begin{theorem}\label{thm:excess}
+Let a cloud in an outer field move as in Theorem~\ref{thm:outertime}, with $\BB$ bounded and Lipschitz at the time $0$, but with no condition on the mass per flux $\mu$ of $\rho$, and let $U\ge3\kappa\int\rho^{4/3}$ with $\kappa>0$ at all times. If $\alpha=\lambda_1^2+q<1$ for some $\lambda_1\in(0,1)$, then, as long as the solution exists, $K$, $U$, $E_b$ and $|W|$ are bounded, and no mass gathers in a point or on a curve of finite length.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item At the time $0$, $\rho_1=\vartheta\rho$ has at most the mass per flux $\lambda_1\muc$ on every line, and none where $\mu=\infty$. So Lemma~\ref{lem:h} gives a loading function $h_1$ for $\rho_1$ with $|h_1|\le\sqrt G\,\lambda_1$. The motion carries $\rho_1$ like $\rho$, so by Proposition~\ref{prop:frozen} it carries $h_1$ to a loading function with the same bound at every time. The mass of $\rho_1$ is at most $M$. So Theorem~\ref{thm:outer} gives $|W(\rho_1)|\le\lambda_1^2E_b+C_1$ with $C_1=(2\lambda_1)^{1/2}G^{3/4}B_0^{1/2}M^{3/2}$.
+\item For $\rho_2=(1-\vartheta)\rho$, \eqref{eq:chandra} gives $|W(\rho_2)|\le q\,U$.
+\item The field of $\rho$ is the sum of the two fields, so $|W|^{1/2}\le(\lambda_1^2E_b+C_1)^{1/2}+(q\,U)^{1/2}$, and by the Cauchy--Schwarz inequality $|W|\le\alpha\,(E_b+U+C_1/\lambda_1^2)$.
+\item Hence $E_0\ge K+(1-\alpha)(E_b+U)-\alpha C_1/\lambda_1^2$. This bounds $K$, $U$ and $E_b$, then $|W|$, and the last claim follows as in Theorem~\ref{thm:time}. \qedhere
+\end{enumerate}
+\end{proof}
+For equal mass per flux $\lambda\muc$, $\lambda>1$, on all lines the best $\lambda_1$ gives the condition
+\[
+M<M_{\mathrm{Ch}}\,\Big(1-\frac1{\lambda^2}\Big)^{-3/2},
+\]
+the limit for gravity weakened by the factor $1-1/\lambda^2$. As a rule of thumb this follows from the result of Shu and Li for thin disks~\cite{ShuLi1997}; here it is proved for every shape. In a real white dwarf electron capture or other instabilities can set a lower limit. For uneven distributions the theorem says more. If 10 percent of the mass is in excess of $\lambda_1=0.8$, there is no collapse for $M<2.16\,M_{\mathrm{Ch}}$, however the excess is distributed; if 1 percent, for $M<21.6\,M_{\mathrm{Ch}}$.
+
+\paragraph{Other pressure laws.} For a stiffer gas, $P\sim\rho^\gamma$ with $\gamma>4/3$ at fixed entropy, pressure alone prevents collapse. For a softer gas the energy has no lower bound as soon as some lines are above the threshold (Theorem~\ref{thm:iff}). But down to $\gamma=6/5$ a hill of energy lies before the collapse, and it is the higher the smaller the excess mass is. A cloud that starts before the hill with too little energy cannot cross it.
+
+\begin{proposition}\label{prop:soft}
+Let $6/5<\gamma<4/3$, $\kappa>0$ and $U\ge\frac\kappa{\gamma-1}\int\rho^\gamma$ at all times, with $U$ continuous in time. Let the cloud otherwise move as in Theorem~\ref{thm:excess}, with excess mass $M_2>0$ for some $\lambda_1\in(0,1)$. Let $C_1\ge0$ be a number with $|W(\vartheta\rho)|\le\lambda_1^2E_b+C_1$ at all times; by step 1 of the last proof, $C_1=(2\lambda_1)^{1/2}G^{3/4}B_0^{1/2}M^{3/2}$ is one. Put
+\[
+k=\frac1{3(\gamma-1)}>1,\quad j=\frac{5\gamma-6}{3(\gamma-1)}>0,\quad A=\frac{1.148\,G}{1-\lambda_1}\Big(\frac{\gamma-1}\kappa\Big)^{k}M_2^{\,j},\quad U_*=(kA)^{-1/(k-1)} .
+\]
+If at the start $U<U_*$ and $E_0+C_1/\lambda_1<(1-\frac1k)\,U_*$, then, as long as the solution exists, $U$ stays below $U_*$, the quantities $K$, $E_b$ and $|W|$ are bounded, and no mass gathers in a point or on a curve of finite length. For fixed $\lambda_1$, $U_*\to\infty$ as $M_2\to0$. So this holds for every cloud whose excess mass above $\lambda_1\muc$ is small enough, at given $\lambda_1$, $E_0$, $U(0)$, $M$, $B_0$ and $\kappa$.
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item By the Hardy--Littlewood--Sobolev inequality with its sharp constant~\cite{Lieb1983,FrankLieb2012}, rounded up, $|W(\rho_2)|\le1.148\,G\,\big(\int\rho_2^{6/5}\big)^{5/3}$. H\"older's inequality between the exponents $1$ and $\gamma$ gives $\big(\int\rho_2^{6/5}\big)^{5/3}\le M_2^{\,j}\big(\int\rho^\gamma\big)^k$. So $|W(\rho_2)|\le(1-\lambda_1)A\,U^k$.
+\item As in Theorem~\ref{thm:excess}, $|W|^{1/2}\le(\lambda_1^2E_b+C_1)^{1/2}+|W(\rho_2)|^{1/2}$. Since $(x+y)^2\le\frac{x^2}{\lambda_1}+\frac{y^2}{1-\lambda_1}$, this gives $|W|\le\lambda_1E_b+C_1/\lambda_1+A\,U^k$.
+\item Hence $E_0+C_1/\lambda_1\ge K+(1-\lambda_1)E_b+U-A\,U^k$ at all times. The function $U-AU^k$ increases up to $U=U_*$ and has the value $(1-\frac1k)U_*$ there. So $U$, which is continuous in time, can never reach $U_*$. For $U\le U_*$ we have $U-AU^k\ge0$, which bounds $K$ and $E_b$, and then $|W|$. \qedhere
+\end{enumerate}
+\end{proof}
+$U$ is continuous, for instance, in the flows with shocks of Section~\ref{sec:time}, if the internal energy per unit mass is bounded on bounded intervals of time: at each time only a null set of the gas is in a shock, along all other particle paths this energy is continuous at that time, and dominated convergence applies.
+
+At $\gamma=6/5$ the hill is still there, but its height no longer depends on $M_2$. For $\gamma<6/5$ this argument fails, because a small part of the excess can then cross the hill at little cost, and the same is true of isothermal clouds in three dimensions. This does not show that a cloud with a given load of its lines does collapse there. It only shows that another argument would be needed to exclude it. In this respect filaments are different, and Theorem~\ref{thm:filament} is the exact answer there.
+
+\section{Layers}\label{sec:layers}
+
+A galactic disk is, on scales small compared with its radius, a layer with a field through it. Let everything be periodic in $x$ and $y$ with a square cell of side $L$. Let $\BB=B_0\ez+\mathbf b$ be bounded, $\dv\BB=0$, $B_0>0$, with $\mathbf b\in L^2$ on the cell times $\R$, and let the gas have the mean surface density $\Sigma$, lie in $|z|<Z_0$ and satisfy $0\le\rho\in L^{6/5}$ on the cell. Split $\rho=\bar\rho(z)+\rho'$ into its mean over horizontal planes and the rest. $\rho'$ has a periodic potential $-u'$ with mean zero on each plane, which falls off exponentially outside the gas. The gravitational field is
+\[
+\gv=\nabla u'-2\pi G\int\bar\rho(z')\operatorname{sgn}(z-z')\dd z'\,\ez ,
+\]
+whose mean is $\mp2\pi G\Sigma\,\ez$ above and below the gas. The energies are counted per cell: $E_b=\frac1{8\pi}\int|\mathbf b|^2$ over the cell times $\R$, and
+\[
+W=\pi GL^2\iint\bar\rho(z)\bar\rho(z')|z-z'|\dd z\dd z'-\frac1{8\pi G}\int|\nabla u'|^2 .
+\]
+It is $0$ for a flat thin sheet of constant surface density.
+
+\begin{theorem}\label{thm:layer}
+Let $\lambda\muc=\Sigma/B_0$ be the mean mass per flux, and let $h$ be a loading function, periodic in $x$ and $y$, with $|h|\le\sqrt G\,\lambda$. Then
+\[
+8\pi G\,(\lambda^2E_b+W)=\int|\gv+h\BB|^2+\int(G\lambda^2-h^2)|\BB|^2\ge0 .
+\]
+\end{theorem}
+By Lemma~\ref{lem:h}, whose proof is the same for periodic fields, there is such a function if $\BB$ is Lipschitz and no line carries more than the mean mass per flux, in particular if all lines carry the same. A line may leave the gas, turn back and enter it again. Then $h$ does not have its end value $\pm\sqrt G\,\lambda$ everywhere above and below the gas, but it has it in the mean, and this is enough.
+\begin{proof}
+Put $H=\sqrt G\,\lambda$. Then $HB_0=2\pi G\Sigma$. Integrals over a plane are over one cell.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{The field.} The mean of $b_z$ over a horizontal plane does not depend on $z$, because $\dv\mathbf b=0$, and it is square integrable in $z$. So it is $0$.
+\item \emph{End values.} By \eqref{eq:h} the integral of $hB_z$ over a plane has a constant value $T_+$ above the gas and a constant value $T_-$ below it, and $T_+-T_-=4\pi G\Sigma L^2=2HB_0L^2$. Where $B_z<0$, we have $|B_z|\le|\mathbf b|\le|\mathbf b|^2/B_0$. Since $0\le H\mp h\le2H$, step 1 gives on almost every plane above the gas (upper signs) and below it (lower signs)
+\[
+HB_0L^2\mp T_\pm=\int(H\mp h)B_z\ge-\frac{2H}{B_0}\int|\mathbf b|^2 .
+\]
+The right-hand side tends to $0$ along a sequence of planes $z\to\pm\infty$, so $HB_0L^2\mp T_\pm\ge0$. The sum of these two numbers is $0$. Hence $T_\pm=\pm HB_0L^2$.
+\item \emph{The difference field.} Let $\mathbf f=-h\BB-\gv$. Then $\dv\mathbf f=0$. The integral of $g_z$ over a plane above or below the gas is $\mp2\pi G\Sigma L^2=\mp HB_0L^2$, so by step 2 the integral of $f_z$ is $0$ there. Away from the gas $\mathbf f$ is bounded, and $\Phi$ is constant on the planes $z=\pm Z$ up to exponentially small terms. So $\int_{|z|<Z}\gv\cdot\mathbf f$, a boundary term with $\Phi f_z$ at $z=\pm Z$, tends to $0$ as $Z\to\infty$, and
+\[
+\int_{|z|<Z}\big(h^2|\BB|^2-|\gv|^2\big)=\int_{|z|<Z}|\mathbf f|^2+o(1).
+\]
+\item \emph{The parts that grow with $Z$.} By step 1, $\int_{|z|<Z}|\BB|^2=2ZL^2B_0^2+\int_{|z|<Z}|\mathbf b|^2$. By Green's formula $\int_{|z|<Z}|\gv|^2=2ZL^2(2\pi G\Sigma)^2-8\pi GW+o(1)$.
+\item Insert this and $h^2|\BB|^2=H^2|\BB|^2-(H^2-h^2)|\BB|^2$ into step 3. The terms with $Z$ cancel:
+\[
+8\pi G\,(\lambda^2E_b+W)=\int_{|z|<Z}|\mathbf f|^2+\int_{|z|<Z}(H^2-h^2)|\BB|^2+o(1).
+\]
+Both integrals increase with $Z$. So they converge, and the limit is the formula. \qedhere
+\end{enumerate}
+\end{proof}
+Disturbances of a uniform layer keep the mass per flux equal on all lines, if they are periodic and move the gas as in Proposition~\ref{prop:frozen}: $h$ is carried along, and the theorem holds at each time at which $\mathbf b$ is square integrable. So for $\lambda\le1$ no such disturbance, however large, reaches an energy $E_b+W$ below that of the flat sheet of zero thickness, which is $0$. This is not a statement about the stability of a layer of finite thickness. If the energy does not grow, $K+U+(1-\lambda^2)E_b\le E_0$ at all times. The vertical gravity of the stars of the disk has a potential that can be taken $\ge0$ and only helps. Rotation and shear are not included.
+
+If the mass per flux differs from line to line, with largest value $\lambda\muc$ and a loading function with $|h|\le\sqrt G\,\lambda$ that is periodic in $x$ and $y$, the inequality needs a constant. Here \eqref{eq:h} can be tested with $u'$ itself, without a cut at a level, because $u'$ falls off exponentially. Since $\int\bar\rho u'=0$, $\int|\nabla u'|^2=4\pi G\int\rho u'=-\int h\BB\cdot\nabla u'$. With $\int|\nabla u'|\le4\pi k\,G\Sigma L^3$ it follows as in steps 3 and 5 of the proof of Theorem~\ref{thm:outer}
+\[
+\frac1{8\pi G}\int|\nabla u'|^2\le\lambda^2E_b+k\,\lambda\sqrt G\,B_0\,\Sigma L^3,\qquad k=\frac1{4\pi L}\int|\nabla N'|,
+\]
+where $N'$ is the periodic solution of $-\Delta N'=4\pi(\delta_{\mathrm{per}}-L^{-2})\,\delta(z)$ that has mean zero on every plane; $\delta_{\mathrm{per}}$ is the periodic point source in the plane. Its gradient is integrable over the cell times $\R$, and $k$ does not depend on $L$: it is a pure number. The energy is still bounded below for $\lambda\le1$. The constant cannot be $0$: columns of different mass in a straight field already have $W<0$ when they are thin.
+
+
+\section{Gas that slips through its field}\label{sec:slip}
+
+Real clouds are weakly ionized. The gas slips through the field, and in thin layers field lines can reconnect. Then $h$ is not carried along, and the loads of the lines change. But Theorem~\ref{thm:outer} is about a state at one instant. It does not ask how this state has come about. So it still says something about gas that is not a perfect conductor.
+
+In this section let $\rho$ and $\BB=\BB_{\mathrm{ext}}+\mathbf b$ at each time satisfy the conditions of Theorem~\ref{thm:outer} on the density and the field, with a fixed mass $M$ and a fixed bound $B_0$. We do not assume that $\rho$ has a loading function. Let $K,U\ge0$ and $K+U+E_b+W\le E_0+Q$, where the number $Q\ge0$ accounts for energy that has been supplied up to this time by nuclear burning or from outside; supply that is radiated away again need not be counted. We assume nothing about the way in which mass and flux move. Slip does not raise the energy on the left if the friction between gas and field opposes their relative motion, as in ambipolar diffusion, if the electrical resistance is not negative, if $\BB_{\mathrm{ext}}$ does not depend on time and $\curl\BB_{\mathrm{ext}}=0$, and if no electromagnetic energy flows in from infinity. What the field loses by these processes is then heat, which stays in $U$ or is radiated away. $\lambda(t)$ is the smallest possible value of $\esup|h|/\sqrt G$ for the state at the time $t$, and $\infty$ if there is no loading function. If $\BB$ is bounded and Lipschitz, this is the largest mass per flux, in units of $\muc$.
+
+Let $A$ be a set that contains the gas of a star at the time $t$, $\rho_A$ the density of this gas alone, $m$ its mass and $W_A$ its gravitational energy. For $\lambda_1>0$ let $M_2$ be the \emph{excess mass of the star} above $\lambda_1\muc$: the least mass that has to be taken away from $\rho_A$ so that the rest has a loading function with $|h|\le\sqrt G\,\lambda_1$. If $\BB$ is bounded and Lipschitz, this is $\int(1-\vartheta)\rho_A$ with the function $\vartheta$ of Section~\ref{sec:pressure}, formed with $\rho_A$ and by the same formula for every $\lambda_1>0$; gas on closed lines and gas without a field then belong to the excess. Indeed, let $0\le\rho_1\le\rho_A$ have such a loading function, and let $\nu$ and $\mu$ be the mass per flux of $\rho_1$ and of $\rho_A$. By Lemma~\ref{lem:h} $\nu\le\lambda_1\muc$. The flow along the lines preserves volume, so $\int\rho_1\mu f=\int\rho_A\nu f$ for every $f\ge0$ that is constant on the lines. With $f=1$ the right-hand side is finite, so $\rho_1=0$ where $\mu=\infty$. With $f=1/\mu$ where $0<\mu<\infty$ and $f=0$ elsewhere, $\int\rho_1=\int\rho_A\nu f\le\int\vartheta\rho_A$. The definition by $h$ makes sense also for the thin current layers that form when gas slips, as long as $\mathbf b\in L^2$.
+
+\begin{theorem}\label{thm:slip}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item If $Q\le Q_*$ and $\lambda(t)\le\lambda_*<1$ at all times, the bounds of Theorem~\ref{thm:outertime} hold with $\lambda_*$ in place of $\lambda$ and $E_0+Q_*$ in place of $E_0$. So, if $Q$ stays bounded, a positive mass can gather in a point or on a curve of finite length at a time $T$ only if $\limsup_{t\to T}\lambda(t)\ge1$.
+\item Let $K+U-Q\ge\omega|W_A|$ at the time $t$ with a number $0\le\omega\le1$. Rearrange the gas of the star around a centre so that the density decreases outwards, with the same volume for each density, and let $W_2$ be the gravitational energy of the innermost mass $M_2$ alone. Let $X=|W|-|W_A|$ and $C_1=(2\lambda_1)^{1/2}G^{3/4}B_0^{1/2}m^{3/2}$. Then
+\begin{equation}\label{eq:slip}
+\big(1-\lambda_1\sqrt{1-\omega}\,\big)\,|W_A|^{1/2}\le|W_2|^{1/2}+\big(\lambda_1^2\max(E_0+X,0)+C_1\big)^{1/2} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The proof of Theorem~\ref{thm:outertime} uses at each time only a loading function with $|h|\le\sqrt G\,\lambda_*$. If the upper limit is less than $1$, there is such a $\lambda_*<1$ from some time on.
+
+(b)\nopagebreak
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Let $\rho_A=\rho_1+\rho_2$, where $\rho_1$ has a loading function with $|h_1|\le\sqrt G\,\lambda_1$ and $\rho_2\ge0$ has the mass $M_2$. (The least mass is attained: a sequence of bounded functions $h_1$ and $\rho_1/\rho_A$ has a weak-$*$ limit, and $\dv(h_1\BB)=4\pi G\rho_1$, the bounds and the mass pass to this limit.) The mass of $\rho_1$ is at most $m$. So Theorem~\ref{thm:outer} gives $|W(\rho_1)|\le\lambda_1^2E_b+C_1$.
+\item Let an asterisk denote the rearrangement around a centre that is described in the theorem. By Riesz's inequality $|W(\rho_2)|\le|W(\rho_2^*)|$, and $\rho_2^*\le\rho_A^*$ because $\rho_2\le\rho_A$. For a density that depends only on the distance from the centre, $|W|=\frac G2\int_0^\infty n(r)^2r^{-2}\dd r$, where $n(r)$ is the mass within $r$. For $\rho_2^*$ this mass is at most $M_2$ and at most that of $\rho_A^*$. So $|W(\rho_2)|\le|W_2|$.
+\item $E_b\le E_0+Q+|W|-K-U\le E_0+X+(1-\omega)|W_A|$.
+\item The field of $\rho_A$ is the sum of the fields of $\rho_1$ and $\rho_2$. So
+\[
+|W_A|^{1/2}\le(\lambda_1^2E_b+C_1)^{1/2}+|W_2|^{1/2}\le\lambda_1\sqrt{1-\omega}\,|W_A|^{1/2}+\big(\lambda_1^2\max(E_0+X,0)+C_1\big)^{1/2}+|W_2|^{1/2}. \qedhere
+\]
+\end{enumerate}
+\end{proof}
+
+\paragraph{What a star costs.} The last term of \eqref{eq:slip} is small if $E_0+X$ and $C_1$ are small compared with $|W_A|$. For one solar mass, three solar radii and the model below, $|W_A|$ is $1.1\times10^{48}$\,erg. The gravitational energy of a cloud core of ten solar masses with the radius $0.1$\,parsec is of the order of $10^{44}$\,erg, and $C_1$ is about $10^{42}$\,erg for $B_0=10\,\mu$G. If $E_0+X\le10^{44}$\,erg, that is, if the other energies of the core are not larger and the gas outside the star is not concentrated, the last term lowers the shares below by less than $0.01$. A disk of $0.3$ solar masses at 10 astronomical units from the star would add $5\times10^{44}$\,erg to $X$; then it is less than $0.03$. In a giant cloud, or beside other stars, the term need not be small. Without this term, and for $\lambda_1\sqrt{1-\omega}\le1$, \eqref{eq:slip} says that $|W_2|/|W_A|$ is at least $(1-\lambda_1\sqrt{1-\omega})^2$. As a model of a young star that is fully convective we take a polytrope of index $3/2$. Table~\ref{tab:slip} gives the lower bounds for $M_2/m$ that follow. The case $\omega=0$ asks only that $K+U\ge Q$. The case $\omega=\frac12$ is a star in equilibrium before nuclear burning, if the magnetic force in it, the tides of other gas and the gas that falls onto it can be neglected. The virial theorem for its own energies $K_A$ and $U_A$ is then $2K_A+3\int_AP\ge|W_A|$, with equality if there is no outer pressure, and $U_A\ge\frac32\int_AP$ for radiation and for ideal gas, ionized or not, if the internal energy of all gas is counted from cold molecular gas. Then $U\ge0$, and the energy that breaks molecules and ionizes atoms only adds to $U_A$. Rotation counts in $K_A$. When such a star of one solar mass and three solar radii has burned all its deuterium, and nothing else counts in $Q$, then $Q$ is at most $0.19\,|W_A|$, and we can take $\omega=0.31$. Here hydrogen makes up three quarters of the mass, and the number of deuterium atoms is the primordial $2.5\times10^{-5}$ of that of the hydrogen atoms~\cite{Cooke2018}; the gas of today has less of both. The table allows for the most favourable place of the excess, at the centre. If all lines of the star are loaded equally by its gas, we can take for $\rho_2$ a fixed share of $\rho_A$, and this share is at least $1-\lambda_1\sqrt{1-\omega}$, for example $0.64$ instead of $0.55$.
+
+\begin{table}[h]
+\centering
+\caption{Lower bounds for the share $M_2/m$ of the gas of a star (polytrope of index $3/2$) that is in excess of $\lambda_1\muc$, from \eqref{eq:slip} without its last term, rounded down. The two lower rows neglect the magnetic force in the star.}\label{tab:slip}
+\begin{tabular}{lccccc}
+\toprule
+$\lambda_1$ & $0.25$ & $0.5$ & $0.8$ & $0.9$ & $1$\\
+\midrule
+$\omega=0$ & $0.67$ & $0.39$ & $0.12$ & $0.05$ & $0$\\
+held by its pressure, deuterium burned, $\omega=0.31$ & $0.72$ & $0.48$ & $0.24$ & $0.17$ & $0.10$\\
+held by its pressure, before burning, $\omega=\frac12$ & $0.75$ & $0.55$ & $0.33$ & $0.26$ & $0.20$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Suppose now that at the beginning no line is loaded above $\lambda_1\muc$ by the gas of the cloud core, that all gas of the star comes from this core, and that the lines keep their identity and their flux while the gas slips through them, as in ambipolar diffusion, where the ions carry the field along. Gas of the star that is still on its first line then adds to no line more than $\lambda_1\muc$. So at least the mass $M_2$ of the star has come from other lines. So in a core like the one above, with at most half the threshold on its lines, a first star of this kind that is held by its pressure can form only if about half of its gas has left its first line. Even in a core that is just at the threshold it is about a fifth, or a tenth when the deuterium is burned. If field lines reconnect or lose flux by resistance, this conclusion about the history is lost, but \eqref{eq:slip} remains true for the state at the time at which the star exists. The theorem says nothing about how long the slipping takes.
+
+
+\section{General relativity}\label{sec:gr}
+
+Units with $G=c=1$; then $\muc=1/(2\pi)$. In this section $M$ is a manifold with metric $g$, $K$ is its second fundamental form, and integrals are with respect to the volume of $g$. An initial data set $(M,g,K)$ satisfies the constraint equations of Einstein with an ideal magnetized fluid as source: energy density $e$, pressure $p$ and rest-mass density $\rho_0$ in the rest frame of the fluid, velocity $\vv$ relative to the slice, $\gamma=(1-|\vv|^2)^{-1/2}$, magnetic field $\BB$ with $\dv\BB=0$ and electric field $\EE=-\vv\times\BB$. The rest mass is $M_0=\int D$, $D=\gamma\rho_0$. Let $v_\perp$ be the size of the part of $\vv$ perpendicular to $\BB$.
+
+\begin{theorem}\label{thm:gr}
+Let $M$ be a smooth, connected, orientable three-manifold, $g\in W^{2,2}_{\mathrm{loc}}$ complete, $K\in W^{1,2}_{\mathrm{loc}}$, without boundary and with one end, which is asymptotically flat: outside a compact set $M$ is $\R^3$ without a ball, with coordinates in which
+\begin{equation}\label{eq:af}
+r^{-1}(g_{ij}-\delta_{ij}),\ \partial_kg_{ij},\ K_{ij}\in L^2,\qquad\partial_kg_{ij},\ K_{ij}=o(r^{-3/2}),\qquad h\BB\in L^2,\ h\BB=o(r^{-1}),
+\end{equation}
+and the densities of the total energy, of the total momentum and of the rest mass, $D$, on the slice are integrable. Let $h\BB\in W^{1,2}_{\mathrm{loc}}$, and assume
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item $e\ge0$ and $e^2\ge\rho_0^2+p^2$;
+\item $\dv(h\BB)=4\pi D$ for a function $h$ with $|h|\le1-v_\perp$.
+\end{enumerate}
+Then the total energy $E$ and momentum $\mathbf P$ satisfy $E\ge\sqrt{|\mathbf P|^2+M_0^2}$. The total mass $\sqrt{E^2-|\mathbf P|^2}$ is at least the rest mass.
+\end{theorem}
+Condition (i) holds for dust and for ideal gases with adiabatic index $1<\Gamma\le2$. For gas at rest (ii) can be satisfied if $\lambda\le1$, with $\lambda$ from \eqref{eq:mu} for the density $D$ and the volume of $g$: if $\BB$ and $g$ are smooth and $\BB$ is bounded, the flow of $\BB$ exists for all times and preserves the volume, and the proof of Lemma~\ref{lem:h} does not change. The regularity of $h\BB$ is an assumption. It holds for the function $h$ of that proof if $\BB$, $g$ and $D$ are smooth, $D$ has compact support, and every line leaves this support for good after a parameter time that is locally bounded: then $h$ is locally an integral of smooth functions over a fixed finite interval. For a cloud with a sharp edge, where $D$ jumps to zero, it can fail at the lines that touch the edge, and the theorem does not apply directly. This is the constant of the Newtonian theory. We do not show that it is the best one here. In clouds $v_\perp$ is of the order $10^{-5}$.
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item We use the positive mass theorem with charge~\cite{GibbonsHull1982,GHHP1983}, in the form proved by Bartnik and Chru\'sciel~\cite[Theorem 11.9; all numbers are those of the arXiv version]{BartnikChrusciel}, for the field $\FF=h\BB$ in place of the electric field, and no magnetic field. The theorem does not ask that these fields solve any equations. The charge is $\frac1{4\pi}\int\dv\FF=M_0$.
+\item The theorem needs $\epsilon\ge\sqrt{|\mathbf j|^2+D^2}$, where $\epsilon,\mathbf j$ are the densities of energy and momentum that remain after the part of $\FF$ is taken away, and $D=\dv\FF/4\pi$ is the charge density (Appendix~\ref{app:witten}).
+\item \emph{Fluid.} $\epsilon_f=(e+p)\gamma^2-p$ and $\mathbf j_f=(e+p)\gamma^2\vv$ give $\epsilon_f^2-|\mathbf j_f|^2=\gamma^2(e^2-p^2)+p^2\ge\gamma^2\rho_0^2=D^2$ by (i). Also $e\ge|p|$, so $\epsilon_f=\gamma^2(e+p|\vv|^2)\ge0$.
+\item \emph{Field.} $8\pi\epsilon_m=|\EE|^2+(1-h^2)|\BB|^2$ and $8\pi\mathbf j_m=2\,\EE\times\BB$. Since $|\EE|=v_\perp|\BB|$, $\epsilon_m\ge|\mathbf j_m|$ if $(1-v_\perp)^2\ge h^2$.
+\item The sum of the fluid vector and a causal vector that points to the future is at least as long as the fluid vector. So $\epsilon^2-|\mathbf j|^2\ge D^2$.
+\item The theorem gives $E\ge\sqrt{|\mathbf P|^2+M_0^2}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+The threshold ratio also appears for black holes. An extremal black hole of magnetic charge $Q$ has the mass $Q$. A field of the same strength without charge, which enters through one hemisphere and leaves through the other, has the flux $2\pi Q$, and $Q/2\pi Q=\muc$. The theorem does not say that such gas cannot form a black hole. A cloud that is pushed inside its own horizon collapses. It says that no energy is gained by contraction below the state of infinite dispersion.
+
+\paragraph{With a black hole.} The theorem of Bartnik and Chru\'sciel also holds if $M$ has a compact, smooth inner boundary that is future trapped in the sense of their condition (11.12)~\cite[Theorem 11.12]{BartnikChrusciel}. Then the proof gives $E\ge\sqrt{|\mathbf P|^2+Q^2}$ with the charge at infinity,
+\[
+Q=\frac1{4\pi}\lim_{r\to\infty}\int_{S_r}h\,\BB\cdot\nn=M_0+\frac1{4\pi}\int_{\partial M}h\,\BB\cdot\nn ,
+\]
+where $M_0$ is the rest mass outside and $\nn$ at $\partial M$ points into $M$. The data alone do not fix the meaning or the sign of the last term. If the data have evolved from a cloud without a black hole, and $h$ and the flux far out have not changed, $Q$ is the rest mass at the beginning, and the bound counts the gas that has fallen in.
+
+Induction and conservation of rest mass have the Newtonian form \eqref{eq:ideal} for $\sqrt g\,\BB$ and $\sqrt g\,D$ with the coordinate velocity. So Proposition~\ref{prop:frozen} holds, and $\esup|h|$ is conserved. Condition (ii) and the regularity of $h\BB$ must still be checked at each time, because $v_\perp$ changes and shocks can form. As in Section~\ref{sec:static}, flux must reach infinity.
+
+\section{Simulations}\label{sec:sim}
+This section is an illustration; no theorem rests on it. We follow two clouds that differ only in the strength of their field, one below and one above the threshold.
+
+\paragraph{Setting.} The gas fills a cube $\Omega$ of side $4R$ with rigid, perfectly conducting walls. At the start the field is uniform along $z$, and the column of gas along $z$ has the constant value $\Sigma$ near the axis. It is $0.98\,\Sigma$ at the distance $0.75R$ from the axis, half of $\Sigma$ near $0.9R$, and $0.12\,\Sigma$ outside the cloud, where only an even medium of the density $0.03\,\Sigma/R$ is left. So the lines through the inner cloud carry the mass per flux $\lambda\muc$, and the others less. Along $z$ the cloud is a Gaussian with standard deviation $0.4R$. It is stirred by a random, nearly divergence-free velocity with a kinetic energy of $0.32\,|W|$, the same in both clouds. The pressure depends on the density alone, $P=c_s^2\rho\,[1+(\rho/\rho_1)^{2/3}]$ with $c_s^2=0.1\,G\Sigma R$. Here $\rho_1$ is the density at which the Jeans length $c_s(\pi/G\rho)^{1/2}$ is 8 cells. So the gas is isothermal at low density, heat that arises in shocks is radiated away, and a collapse is stopped at the size of the grid. Time is in units of $(R/G\Sigma)^{1/2}$.
+
+The walls hold the feet of the lines, so $h\,\BB\cdot\nn$ does not change on them. There $h\,\BB\cdot\nn\ge0$, on the lower wall as on the upper one. Let $\sigma=-h\,\BB\cdot\nn/4\pi G$. This is a fixed \emph{negative} surface density on the walls, and its sum is minus the mass of the gas. It is an auxiliary quantity for the inequality, not matter in the simulation. The field that is $-h\BB$ in $\Omega$ and zero outside has the divergence $-4\pi G(\rho+\sigma)$ in $\R^3$. As in the proof of Theorem~\ref{thm:static}, the gravitational energy $W_\sigma$ of $\rho$ and $\sigma$ together obeys
+\begin{equation}\label{eq:box}
+|W_\sigma|\le\frac1{8\pi G}\int_\Omega h^2|\BB|^2
+\end{equation}
+at all times, and $\sqrt{|W|}\le\sqrt{|W_\sigma|}+\sqrt w$, where $w$ is the constant $|W|$ of $\sigma$ alone. This holds for exact transport of mass and flux. In the simulation $h$ is carried along as a tracer, and $\dv(h\BB)=4\pi G\rho$ holds only up to the error of the grid. On the grid $\sigma$ is spread over the layer of cells that touches the wall. So the ratio of the two sides of \eqref{eq:box}, which we record, is a diagnostic of the run and not a test of the theorem.
+
+\paragraph{Scheme.} We solve the equations of ideal magnetohydrodynamics on $128^3$ cells with a predictor of first order and a corrector of second order in the manner of van Leer~\cite{vanLeer1979,StoneGardiner2009}, linear profiles in the cells with the harmonic mean as limiter, and time steps of $0.4$ times the limit set by the fastest wave. The field is kept free of divergence by constrained transport~\cite{GardinerStone2005}. The gravity of the gas alone, without images, comes from Fourier transforms on a grid of twice the size. The fluxes are those of Miyoshi and Kusano~\cite{MiyoshiKusano2005} without the equation for the energy: the outer waves have the smallest and the largest of the speeds $v_n\mp c_{\mathrm f}$ of the two sides, with the fast speed $c_{\mathrm f}$ from $\mathrm dP/\mathrm d\rho$; the speed of the contact and the total pressure between the outer waves follow from the balance of mass and momentum, and the states between the waves from the jump conditions. This solver keeps a separate density on each side of the contact, which matters here. A solver for isothermal gas with a single density between the outer waves~\cite{Mignone2007} lets dense gas that rests beside a strong field leak across it. In a test with $\lambda=0.8$ on $64^3$ cells the total energy then rose above its first value, while it only fell with the solver that we use. This energy is $K+U+\EB+W$ in the box, with $U=\int c_s^2\rho\,[\ln(\rho/\bar\rho)+\frac32(\rho/\rho_1)^{2/3}]$ and the mean density $\bar\rho$. It can only decrease in such gas, and with the present scheme it does so from each output to the next.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation.pdf}
+\caption{Two clouds with the same gas and the same first motion, in fields of different strength. (a), (b) Density and field lines in the plane $y=0$ at the time $1$. (c) Largest mass within a ball of radius $R/8$, in percent of the mass of the cloud. (d) The ratio of the two sides of \eqref{eq:box}, a diagnostic. (e) Mass per flux of the real field lines, traced through the simulated field: the value that one percent of the gas exceeds. For exactly frozen flux these curves would be level. Full and dashed: two random first motions. The curves for $\lambda=2$ end (dots) where the lines of (e) have gained half of their load, because the scheme then no longer keeps mass and flux together. Those for $\lambda=0.8$ end at the time 4, up to which no traced line is above the threshold.}\label{fig:sim}
+\end{figure}
+
+\paragraph{Result.} In both clouds the gas first falls together along the field. Below the threshold it forms a sheet that lies across the field, and the lines pass through it almost straight (Figure~\ref{fig:sim}a). We follow it up to the time 4. As a measure of concentration we use the heaviest ball of radius $R/8$; its centre is tried at the centre of every cell. The radius is only 4 cells, the scale at which the pressure stops a collapse. A cell whose centre has the distance $s$ from that of the ball counts with the weight $\frac12+(R/8-s)/\Delta$, but not less than 0 or more than 1, where $\Delta$ is the size of a cell. The mass of the cloud is that of all gas less the even medium. The ball never holds more than 3.5 percent of it at $\lambda=0.8$, and after the time 2 this share goes up and down between 2.1 and 3.5 percent. The sheet shows no collapse, but it is not quite at rest: $|W|$ grows by about 10 percent between the times 2 and 4, while the thin medium falls onto it. No break-up is seen on this grid before we stop. Our theorems would allow it, and it is known from filaments~\cite{HanawaKudohTomisaka2017}. Above the threshold the gas also contracts across the field and draws the lines together (Figure~\ref{fig:sim}b). The share of the heaviest ball then doubles within about 0.1 units of time. It has reached 32 percent for one first motion and 13 percent for the other when the curves end.
+
+The ratio of the two sides of \eqref{eq:box} is at most 0.61 in all four runs. This is consistent with the bound. The ratio stays away from 1 because the field far above and below the gas counts on the right as well. It comes close to 1 in a second setup, a thin disk in the same box with $\lambda=0.8$, $c_s^2=0.02\,G\Sigma R$ and no first motion. Its column is close to $\Sigma(1+4r^2/R^2)^{-3/2}$ ($0.87\,\Sigma$ in the middle) and ends near $r=1.25R$; with height the density falls nearly like $\cosh^{-2}(z/0.12R)$. Its field is that of Proposition~\ref{prop:disk}, the gravitational field of a disk divided by $\sqrt G\,\lambda$ and reversed above the plane, but for this column continued to all radii and smoothed over the thickness. There the ratio reaches 1.02, 0.99 and 0.97 on $64^3$, $128^3$ and $256^3$ cells. The value above 1 shows an error of the coarsest grid. Cell by cell the error of the loading relation is larger than in the clouds (see below): it is 57, 47 and 43 percent of the gas at the times of these three values, and 74, 63 and 49 percent at the ends of the runs, the times 2, 2 and 1.5.
+
+\paragraph{Loss of flux.} On a grid mass and flux do not stay together exactly. Cell by cell the deviations from $\dv(h\BB)=4\pi G\rho$, taken without their sign, add up to about 30 to 39 percent of the gas at the end of the four runs. The cells that touch the walls $z=\pm2R$ are left out of this sum, because the program does not store $h$ on the walls. Along a field line the deviations cancel in part. To measure what remains we traced the field lines through $20\,000$ points, drawn in proportion to the mass, and added up the mass per flux along each of them (Figure~\ref{fig:sim}e). For $\lambda=0.8$ the value that one percent of the gas exceeds rises from $0.80$ to $0.91$ and $0.92$ in the two runs until the time 4, and the largest single value is $0.94$. So none of the traced lines is above the threshold at any of the times up to this one at which we traced them. Soon afterwards the first of them reach it, and therefore we stop there. For $\lambda=2$ the value rises faster and finally runs away, because the scheme separates mass and flux in the dense core. From there on the run is no longer a model of ideal motion, and we do not show it. For the same reason a cloud closer to the threshold cannot be judged on this grid: in a run with $\lambda=0.95$ the value passes 1 at about the time 1. In the thin disk, where we compared three grids, the loss at the time $0.5$ falls from 23 to 16 and 9 percent. For the clouds we have not shown this.
+
+A lower limit for the density keeps the time steps finite. Where the thin medium has fallen to this limit, the fluxes through all faces of a cell are of first order~\cite{LemasterStone2009}. Late in the runs with $\lambda=0.8$ these are about 50 to 60 percent of all cells. At the time 3, where we counted them in both runs, they are more than a million cells. They hold only 2.3 percent of the gas, and the densest of them has less than $1.001$ times the limit. Together with their neighbours, which have at least one such face, they are less than 56 percent of all cells at this time, with about 2.5 percent of the gas, and none of these is denser than four times the limit. The limit adds up to 3.5 percent to the gas in the box until the time 4 for $\lambda=0.8$, and 0.2 percent for $\lambda=2$ until the curves end.
+
+
+\section{Scope and open questions}\label{sec:scope}
+\paragraph{What is observed.} In the units of observers, a field of $1\,\mu$G holds a column of $1.3\times10^{20}$ hydrogen molecules per cm$^2$ (mean mass $2.8\,m_{\mathrm H}$ per molecule), or $\lambda=7.6\times10^{-21}N(\mathrm H_2)/B$ with $N$ in cm$^{-2}$ and $B$ in $\mu$G. This is the value that is commonly used; our result says that it holds for every shape if $N/B$ is replaced by the integral of density over field strength along single field lines, and the largest value is meant. Observations give a mean over the beam and along the line of sight. A mean below the threshold does not exclude lines above it. Projection can also raise the measured ratio above the true one by a large factor~\cite{Tritsis2025}.
+
+\paragraph{Loss of flux.} Real gas slips through its field where it is weakly ionized, and turbulence can reconnect field lines. Both change $h$. By Theorem~\ref{thm:slip} a finite mass in a cloud below the threshold can approach a point only if the largest load of the lines rises to the threshold, or if energy is supplied without end. The load can rise only if mass and flux separate, or if the motion becomes so irregular that it is not even a limit of the motions of Section~\ref{sec:time}. As long as mass and flux move together, turbulence, shocks and cooling do not replace this step.
+
+\paragraph{Limits.} (1) A conducting medium, however thin, must fill the space between and around the clouds. (2) The total mass is finite; an endless medium of constant density is not treated. (3) Lines that close within the gas, and lines close to zeros of the field, have no support in our sense; where the pressure is stiff, Theorem~\ref{thm:excess} covers them. (4) The existence of solutions for all times is not claimed: the bounds hold as long as the solution exists. (5) In general relativity the field must reach infinity, and the result concerns energy, not the formation of horizons.
+
+\needspace{5\baselineskip}
+\paragraph{Open questions.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item What happens at equality? The disk of Proposition~\ref{prop:disk} can collapse at $\lambda=1$ if it is pushed. Can a cloud of finite thickness, and what do filaments of exactly the critical mass do?
+\item How long does a cloud below the threshold need, with a given rate of slip between gas and field, until some lines are loaded above it? Theorem~\ref{thm:slip} bounds the mass that has to move to other lines, not the time.
+\item Is there still an obstacle to collapse for cold clouds slightly above the threshold, and how does it depend on the excess?
+\item Is there a version of Theorem~\ref{thm:gr} for clouds in an outer field, or for fields whose lines close far away?
+\end{enumerate}
+
+\appendix
+\section{The identity behind Theorem~\ref{thm:gr}}\label{app:witten}
+The proof in~\cite{BartnikChrusciel} rests on an identity of Witten's type. The coefficient of the charge density matters for us, and it is printed with different factors in the literature. We therefore derive the identity.
+
+Let $c_i$ ($i=1,2,3$) be skew-Hermitian and $c_0$ Hermitian matrices, constant in a spin frame, with $c_ic_j+c_jc_i=-2\delta_{ij}$, $c_0c_i=-c_ic_0$, $c_0^2=1$. For a vector field $\FF$ write $c(\FF)=F_ic_i$. Put $\tau=\operatorname{tr}K$, $J_j=\nabla_i(K_{ij}-\tau\delta_{ij})$ and
+\[
+\widehat\nabla_i=\nabla_i+A_i,\qquad A_i=\tfrac12\big(K_{ij}c_j-c(\FF)c_i\big)c_0,\qquad\widehat{\mathcal D}=c_i\widehat\nabla_i,\qquad\mathcal D=c_i\nabla_i .
+\]
+
+\begin{lemma}\label{lem:witten}
+For $U_i=\operatorname{Re}\ip{\psi}{\widehat\nabla_i\psi+c_i\widehat{\mathcal D}\psi}$,
+\[
+\dv U=|\widehat\nabla\psi|^2-|\widehat{\mathcal D}\psi|^2+\ip\psi{V\psi},\qquad V=\tfrac14\big(R+\tau^2-|K|^2-2|\FF|^2\big)+\tfrac12J_jc_jc_0+(\dv\FF)\,c_0 .
+\]
+The lowest eigenvalue of $V$ is $\frac14(R+\tau^2-|K|^2-2|\FF|^2)-\frac12\sqrt{|J|^2+4(\dv\FF)^2}$.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Let $S=c_jA_j$. From $c_jc_kK_{jk}=-\tau$ and $c_jc(\FF)c_j=c(\FF)$ we get $S=-\frac12(\tau+c(\FF))c_0$.
+\item Let $B_i=A_i+c_iS$. With $c(\FF)c_i+c_ic(\FF)=-2F_i$ this is $B_i=\frac12(K_{ij}-\tau\delta_{ij})c_jc_0+F_ic_0$, a Hermitian matrix.
+\item So $U_i=\operatorname{Re}\ip\psi{\nabla_i\psi+c_i\mathcal D\psi}+\ip\psi{B_i\psi}$. The first part has the divergence $|\nabla\psi|^2-|\mathcal D\psi|^2+\frac14R|\psi|^2$ (Schr\"odinger--Lichnerowicz). The second has the divergence
+\[
+\ip\psi{(\nabla_iB_i)\psi}+2\operatorname{Re}\ip{\psi}{B_i\nabla_i\psi},\qquad\nabla_iB_i=\tfrac12J_jc_jc_0+(\dv\FF)c_0 .
+\]
+\item $|\widehat\nabla\psi|^2-|\widehat{\mathcal D}\psi|^2=|\nabla\psi|^2-|\mathcal D\psi|^2+2\operatorname{Re}\ip{(A_i+c_iS)\psi}{\nabla_i\psi}+\sum_i|A_i\psi|^2-|S\psi|^2$, because $c_i$ is skew. The middle term equals the last one in step 3.
+\item $S^*S=\frac14(\tau^2+|\FF|^2)$ and $\sum_iA_i^*A_i=\frac14(|K|^2+3|\FF|^2)$; the mixed terms cancel because $K$ is symmetric. Subtracting step 4 from step 3 gives $V$.
+\item The matrices $c_jc_0$ and $c_0$ are Hermitian, anticommute and have square $1$. This gives the eigenvalues. \qedhere
+\end{enumerate}
+\end{proof}
+
+With $R+\tau^2-|K|^2=16\pi\epsilon_{\mathrm{tot}}$, $|J|=8\pi|\mathbf j|$, $\epsilon=\epsilon_{\mathrm{tot}}-|\FF|^2/8\pi$ and $\dv\FF=4\pi D$, $V\ge0$ is the condition $\epsilon\ge\sqrt{|\mathbf j|^2+D^2}$ that is used in the proof of Theorem~\ref{thm:gr}. For $\psi$ that tends to a constant $\psi_\infty$ the flux of $U$ through a large sphere tends to $4\pi\ip{\psi_\infty}{(E+P_ic_ic_0+Qc_0)\psi_\infty}$; the last term comes from $F_ic_0$ in step 2. If $\widehat{\mathcal D}\psi=0$, integration of Lemma~\ref{lem:witten} shows that this is not negative. The lowest eigenvalue of the matrix is $E-\sqrt{|\mathbf P|^2+Q^2}$. The existence of such $\psi$ is proved in~\cite{BartnikChrusciel}.
+
+In condition (11.22) of~\cite{BartnikChrusciel} the divergence appears with a smaller coefficient, which would allow a charge density above the mass density. Our data satisfy the stronger condition of Lemma~\ref{lem:witten}, so the theorem applies in either reading. For time-symmetric data the condition is $R\ge2|\FF|^2+4|\dv\FF|$, in agreement with~\cite{MantegazzaOronzio2026}, where the theorem for such data is proved in another way if the second homology group of $M$ has no spherical classes, and with the condition of~\cite{Raulot2025}, written for three dimensions (the theorems there are for four and more); Majumdar--Papapetrou data with charged dust satisfy it with equality.
+
+
+\section{Proof of Theorem~\ref{thm:filament}}\label{app:filament}
+
+All constants $C$ below depend on the distribution of the mass over the lines, on $m,B_0,c_s,G,P_{\mathrm e}$ and on the unit of length, in part (a) also on $\eta$, in part (b) on $I$, $I'$, $K$ and $\nu$, but not on the state. We use units with $\rho_*=1$ and $\ell_*=1$. $B(\xx,s)$ is the disk of radius $s$ around $\xx$, and $m(\xx,s)$ is the mass per length in it. $m$ is the whole mass per length; we take $m>0$, because $m=0$ is trivial.
+
+\subsection*{Which loads allow a finite energy}
+\emph{Condition \eqref{eq:load} is sufficient.} Take the uniform field and put the gas of the line $q$ with the density $1$ at the heights between $0$ and $B_0\mu(q)$. Then $\int\rho\ln\rho=0$, $A=m$ and $E_b=0$. Since $\ln_+|\xx-\mathbf y|\le\ln(1+|\xx|)+\ln(1+|\mathbf y|)$ and $\ln(1+|\xx|)\le\ln(1+|x_1|)+\ln(1+|x_2|)$, \eqref{eq:load} makes the part of $W$ from distances above $1$ finite. The other part is finite because $\rho\le1$.
+
+\emph{It is necessary.} Consider a state for which all terms of $F$ are finite.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item The first term of $F$ is finite, so $\int\rho\ln_+\rho<\infty$. By the inequality $pt\le p\ln_+p+e^t$ the part of $W$ from distances below $1$ is then finite. Since $W$ is finite, so is the part from larger distances, and hence $\int\rho\ln(1+|\xx|)<\infty$.
+\item Let $X$ be the map that takes the uniform field to the field of this state, $J$ the absolute value of its determinant, and $\tilde\rho(\mathbf a)=\rho(X(\mathbf a))J(\mathbf a)$. This is the gas brought back to straight lines. $J$ and $1/J$ are bounded, and $|\mathbf a|$ and $|X(\mathbf a)|$ are bounded by each other up to constants. So
+\[
+\int\tilde\rho\,\big(\ln_+\tilde\rho+\ln(1+|\mathbf a|)\big)\dd\mathbf a<\infty .
+\]
+\item On the vertical line at $a_1$ the integral of $\tilde\rho$ is $\sigma=B_0\mu(B_0a_1)$. If $\sigma>1$, at most the half of it lies where $\tilde\rho<\sqrt\sigma$ and $|a_2|<\sqrt\sigma/4$. On the rest $\ln_+\tilde\rho+\ln(1+|a_2|)\ge\frac12\ln\sigma-\ln4$. So $\int\sigma\ln_+\sigma\dd a_1<\infty$, which is the first half of \eqref{eq:load}. The second half is step 2 with $\ln(1+|a_1|)$. \qed
+\end{enumerate}
+
+\subsection*{Part (a)}
+\begin{enumerate}[leftmargin=*,itemsep=3pt,start=0]
+\item \emph{Margin.} There is $\delta\in(0,\frac12]$ such that for all bundles
+\begin{equation}\label{eq:margin}
+G\,m(I)^2\le(1-\delta)\Big(\frac{|I|^2}{4\pi^2}+2c_s^2\,m(I)\Big).
+\end{equation}
+If $m(I)\le c_s^2/G$, this holds with $\delta=\frac12$. For the other bundles the quotient of the two sides of \eqref{eq:bundle} is a continuous function of the end points, because the mass has an integrable density with respect to the label. It tends to $0$ as $|I|\to\infty$, and the bundles of bounded length with $m(I)\ge c_s^2/G$ lie in a bounded set. So the quotient has a maximum, which is less than $1$.
+
+\item \emph{Notation.} Let $0<\eta<1$, $m_0=\eta c_s^2/G$, and let $s_0(\xx)$ be the largest $s\le1$ with $m(\xx,s)\le m_0$. Then $|s_0(\xx)-s_0(\mathbf y)|\le|\xx-\mathbf y|$. Since $\rho$ is integrable, the mass in a disk of radius $s$ tends to $0$ as $s\to0$, uniformly for all centres. So $s_0$ has a positive lower bound. Put
+\[
+g(\xx)=\frac{m_0}{s_0(\xx)^2},\qquad \Lambda=\sup_{\rho(\xx)>0}\ln\frac1{s_0(\xx)}<\infty,\qquad \mathcal L=\int\rho\,\ln\frac1{s_0}\ge0,\qquad \mathcal E_\pm=\int\rho\,\ln_\pm\frac\rho g .
+\]
+
+\item \emph{Gravity by scales.} For $|\xx-\mathbf y|<1$ we have $\ln\frac1{|\xx-\mathbf y|}=\int_{|\xx-\mathbf y|}^1\frac{\dd s}s$, and pairs at a larger distance make $W$ larger. Hence
+\[
+-W\le G\int\rho(\xx)\int_0^1m(\xx,s)\,\frac{\dd s}s\dd\xx=:P_1+P_2,
+\]
+where $P_1$ contains the scales $s<s_0(\xx)$ and $P_2$ the scales $s>s_0(\xx)$.
+
+\item \emph{Small scales.} The integral over $s<s_0(\xx)$ equals $\int_{B(\xx,s_0(\xx))}\rho(\mathbf y)\ln\frac{s_0(\xx)}{|\xx-\mathbf y|}\dd\mathbf y$. The part with $|\xx-\mathbf y|>s_0(\xx)/2$ is at most $m_0\ln2$. In the other part write $\ln\frac{s_0(\xx)}{|\xx-\mathbf y|}=\ln2+t$ with $t=\ln\frac{s_0(\xx)}{2|\xx-\mathbf y|}\ge0$; the terms with $\ln2$ add up to at most $m_0\ln2$ altogether. There $s_0(\mathbf y)\ge s_0(\xx)/2$, so $g(\mathbf y)\le4m_0/s_0(\xx)^2$. The inequality $pt\le p\ln_+p+e^t$ with $p=\rho(\mathbf y)/g(\mathbf y)$ gives
+\[
+\int_{B(\xx,s_0(\xx)/2)}\rho\,t\dd\mathbf y\le\int_{B(\xx,s_0(\xx)/2)}\rho\ln_+\frac\rho g\dd\mathbf y+2\pi m_0 .
+\]
+Multiply by $\rho(\xx)$ and integrate. Since $|\xx-\mathbf y|<s_0(\xx)/2$ implies $|\xx-\mathbf y|<s_0(\mathbf y)$, the integral over $\xx$ for fixed $\mathbf y$ is at most $m_0$. So
+\[
+P_1\le\eta c_s^2\,(\mathcal E_++7m).
+\]
+
+\item \emph{Pressure.} From $\ln\rho=\ln\frac\rho g+\ln m_0+2\ln\frac1{s_0}$,
+\[
+c_s^2\int\rho\ln\rho=c_s^2(\mathcal E_+-\mathcal E_-)+2c_s^2\mathcal L+c_s^2m\ln m_0 .
+\]
+By Jensen's inequality $\mathcal E_-\le m\ln_+(\Gamma/m)+m$, where $\Gamma$ is the integral of $g$ over the cloud. Where $s_0(\xx)<1$, $m_0=\int\rho(\mathbf y)\,1_{|\xx-\mathbf y|<s_0(\xx)}\dd\mathbf y$. Exchanging the integrals and using $s_0(\xx)\ge\max(e^{-\Lambda},|\xx-\mathbf y|)$ we find
+\[
+\Gamma\le m\,(2\pi\Lambda+\pi)+m_0A .
+\]
+
+\item \emph{Isolated scales.} Let $\delta_1=\delta/8$. Call $(\xx,s)$ with $s_0(\xx)<s<1$ \emph{isolated} if $m(\xx,4s)-m(\xx,s/4)\le\delta_1m_0$. Since $\int_0^\infty\big(m(\xx,4s)-m(\xx,s/4)\big)\frac{\dd s}s=m\ln16$, the scales that are not isolated have $\int\frac{\dd s}s\le m\ln16/(\delta_1m_0)$ for each $\xx$. They contribute at most a constant $C$ to $P_2$.
+
+\item \emph{One isolated scale.} Let $(\xx,s)$ be isolated, $m'=m(\xx,s/4)$, and let $I=\psi(B(\xx,s/4))$. This is an interval, because the disk is connected. We have $m'\ge(1-\delta_1)m_0$ and $m(\xx,s)\le m'+\delta_1m_0$. The gas in the small disk is on lines of $I$, so $m'\le m(I)$. The function $t\mapsto Gt^2-2(1-\delta)c_s^2t$ is convex and vanishes at $t=0$; so \eqref{eq:margin} remains true if $m(I)$ is replaced by $m'$. Hence
+\[
+G\,m(\xx,s)\le(1-\delta)\Big(\frac{|I|^2}{4\pi^2m'}+2c_s^2\Big)+\delta_1\eta c_s^2 .
+\]
+
+\item \emph{The field.} Every line of $I$ meets $B(\xx,s/4)$ and goes to infinity, so it crosses the circle $\partial B(\xx,s)$. So $\psi$ takes every value of $I$ on this circle. The circle is a closed curve, so $\psi$ runs through $I$ at least twice along it, and its total variation is at least $2|I|$. The derivative of $\psi$ along the circle is $\pm\BB\cdot\nn$. Therefore $\int_{\partial B(\xx,s)}|\BB\cdot\nn|\ge2|I|$, and by the Cauchy--Schwarz inequality
+\[
+\frac{|I|^2}{4\pi^2s}\le\frac1{8\pi}\int_{\partial B(\xx,s)}|\BB|^2 .
+\]
+Integrating over all isolated $(\xx,s)$ we get
+\[
+Q:=\int\rho(\xx)\int_{\text{isolated}}\frac{|I|^2}{4\pi^2m'}\,\frac{\dd s}s\dd\xx\le\frac1{8\pi}\int|\BB(\mathbf y)|^2\,\omega(\mathbf y)\dd\mathbf y,\qquad\omega(\mathbf y)=\int_{X_{\mathbf y}}\frac{\rho(\xx)\dd\xx}{m(\xx,|\xx-\mathbf y|/4)},
+\]
+where $X_{\mathbf y}$ is the set of all $\xx$ with $\rho(\xx)>0$ for which $(\xx,|\xx-\mathbf y|)$ is isolated.
+
+\item \emph{No field energy is counted twice:} $\omega\le1/(1-\delta_1)$. The distances $s=|\xx-\mathbf y|$, $\xx\in X_{\mathbf y}$, are at least $e^{-\Lambda}$. Let $s_*>0$ be their infimum and choose $\xx_1\in X_{\mathbf y}$ with $s_1=|\xx_1-\mathbf y|<2s_*$. Let $\xx\in X_{\mathbf y}$, so $s>s_1/2$. The disk $B(\xx_1,s_1/4)$ holds at least $(1-\delta_1)m_0>\delta_1m_0$ and lies in $B(\xx,4s)$, because $s+\frac54s_1<\frac72s$. Since $(\xx,s)$ is isolated, it cannot be disjoint from $B(\xx,s/4)$. Hence $|\xx-\xx_1|\le(s+s_1)/4$ and $s\le\frac53s_1$. So two points of $X_{\mathbf y}$ have at most the distance $\frac43s_1<4s$, and $X_{\mathbf y}\subset B(\xx,4s)$. The mass in $X_{\mathbf y}$ is therefore at most $m(\xx,s/4)+\delta_1m_0$. Together with $m(\xx,s/4)\ge(1-\delta_1)m_0$ this gives, with $m_X$ for the mass in $X_{\mathbf y}$,
+\[
+\omega(\mathbf y)\le\frac{m_X}{\max\big(m_X-\delta_1m_0,(1-\delta_1)m_0\big)}\le\frac1{1-\delta_1}.
+\]
+
+\item We have $|\BB|^2\le(1+\delta_1)|\mathbf b|^2+(1+1/\delta_1)B_0^2$, and $\int\omega\le\pi m/((1-\delta_1)m_0)$, because only distances below $1$ occur. So $Q\le\frac{1+\delta_1}{1-\delta_1}E_b+C$, and $(1-\delta)\frac{1+\delta_1}{1-\delta_1}\le1-\frac\delta2$.
+
+\item \emph{Sum.} Steps 5 to 9 give $P_2\le(2-\delta)c_s^2\mathcal L+(1-\frac\delta2)E_b+C$. With steps 3 and 4,
+\[
+F\ge\delta c_s^2\,\mathcal L+\frac\delta2E_b+P_{\mathrm e}A-c_s^2m\ln_+\!\Big(2\pi\Lambda+\pi+\frac{m_0A}m\Big)-C .
+\]
+If $\Lambda>0$, there is a disk of radius $e^{-\Lambda}$ (or as close to it as we like) that holds the mass $m_0$, and $s_0\le2e^{-\Lambda}$ on it. So $\mathcal L\ge m_0(\Lambda-\ln2)$. The terms that are linear in $\Lambda$ and $A$ are stronger than the logarithm. So $F$ is bounded below, and an upper bound for $F$ bounds $\Lambda$, $A$ and $E_b$. If a disk of radius $r$ holds more than the mass $m_0=\eta c_s^2/G$, so does the disk of radius $2r$ around one of the points with $\rho>0$ in it, and then $2r>e^{-\Lambda}$. So a bound for $\Lambda$ excludes such disks for all small $r$. A disk that holds at least $\eta c_s^2/G$ holds more than $\eta'c_s^2/G$ for every $\eta'<\eta$. Since $\eta$ was arbitrary, (a) is proved.
+\end{enumerate}
+
+\subsection*{Part (b)}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{A smaller bundle for the gas.} Shift the labels so that $I=(-w,w)$. Since $m(\cdot)$ is continuous in the end points, there is a smaller interval $I'=(-w',w')$ with $G\,m(I')^2>|I|^2/(4\pi^2)+2c_s^2\,m(I')$. The field of all of $I$ will be squeezed, but only the gas of $I'$.
+\item \emph{The squeezed field.} Let $p\ge0$ be a smooth even function, positive on $(-1,1)$ and zero outside, that does not increase on $(0,1)$, with $\int p=1$. For $r>0$ let
+\[
+\psi_r(\xx)=\frac{|I|}\pi\int p(y)\arctan\frac{x_1-ry}{|x_2|}\dd y ,
+\]
+with the limit $x_2\to0$ as the value on the line $x_2=0$. This is the flux function of a field that comes out of the strip $|x_1|<r$ of the line $x_2=0$ on both sides, with the direction reversed below. It is symmetric in $x_2$, its second component is $\partial_1\psi_r\ge0$, with equality only on the line $x_2=0$ outside the strip, and it is square integrable near the strip. At distances $s\gg r$ its size is $|I|/(\pi s)+O(r/s^2)$. So its energy between the strip and the distance $1$ is $\frac{|I|^2}{4\pi^2}\ln\frac1r+O(1)$.
+\item \emph{Joining.} The derivative of $\arctan$ is even and decreases on the positive axis, so the mean over $y$ and $-y$ gives $0\le\psi_r\le\frac{2w}\pi\alpha$ for $x_1>0$, where $\alpha\in(0,\frac\pi2)$ is the angle between $\xx$ and the $x_2$ axis. For $s=|\xx|\ge w/B_0$ we have $B_0x_1=B_0s\sin\alpha\ge\frac{2w}\pi\alpha$. Let $\chi(s)$ increase from $0$ at $2w/B_0$ to $1$ at $3w/B_0$ and $\psi=(1-\chi)\psi_r+\chi B_0x_1$. Then
+\[
+\partial_1\psi=(1-\chi)\,\partial_1\psi_r+\chi B_0+\chi'(s)\frac{x_1}s\,(B_0x_1-\psi_r)\ge0 .
+\]
+Smooth $\psi$ with a kernel that is nonnegative, depends only on the distance, has the integral $1$ and vanishes outside a disk of radius $\nu r$. Then $\psi$ is smooth, $B_2=\partial_1\psi>0$ everywhere, the field is uniform outside a bounded set, and the energy $E_b$ has not increased: $E_b\le\frac{|I|^2}{4\pi^2}\ln\frac1r+C$. The map $\xx\mapsto(\psi(\xx)/B_0,x_2)$ is the inverse of a smooth motion of the plane that is the identity outside a bounded set, and it takes the field to the uniform field.
+\item \emph{Gas.} In units of $r$ the field near the strip depends only on $\nu$. If $\nu$ is small and fixed, the lines of $I'$ cross the layer $|x_2|<\nu r$ within the distance $r$ from the origin. Let $m_K$ be the mass on those lines of $I'$ that have $\mu\le K$. For $K\to\infty$ it tends to $m(I')$, so we can fix $K$ with $G\,m_K^2>|I|^2/(4\pi^2)+2c_s^2\,m_K$. Put the gas of these lines into the layer, $\rho=\mu(\psi(\xx))\,k(x_2/\nu r)\,B_2/(\nu r)$ on them and $\rho=0$ on the other lines there, with a fixed smooth $k\ge0$ on $(-1,1)$, $\int k=1$. Since $\int\rho\dd x_2/B_2=\mu(\psi)$, the mass per flux is right. Put the gas of every other line $q$ with the density $1$ at the heights between $5w/B_0$ and $5w/B_0+B_0\mu(q)$, where the field is uniform. This part does not depend on $r$.
+\item \emph{Energy.} $B_2\le C/r$ near the strip, so $\rho\le C/r^2$ for the squeezed gas and $c_s^2\int\rho\ln\rho\le2c_s^2m_K\ln\frac1r+C$; the other gas does not contribute. The squeezed gas lies in a disk of radius $2r$, so its own part of $W$ is at most $-G\,m_K^2\ln\frac1r+C$. For the other gas $\int\rho\ln(1+|\xx|)$ is finite by \eqref{eq:load} and does not depend on $r$, so the rest of $W$ is at most a constant. The area is at most $m+C$. Hence
+\[
+F\le\ln\frac1r\,\Big(2c_s^2\,m_K+\frac{|I|^2}{4\pi^2}-G\,m_K^2\Big)+C\ \longrightarrow\ -\infty\qquad(r\to0). \qed
+\]
+\end{enumerate}
+
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{MestelSpitzer1956} L. Mestel, L. Spitzer, Star formation in magnetic dust clouds, Mon. Not. R. Astron. Soc. 116, 503--514 (1956). doi:\href{https://doi.org/10.1093/mnras/116.5.503}{10.1093/mnras/116.5.503}
+\bibitem{Strittmatter1966} P. A. Strittmatter, Gravitational collapse in the presence of a magnetic field, Mon. Not. R. Astron. Soc. 132, 359--378 (1966). doi:\href{https://doi.org/10.1093/mnras/132.2.359}{10.1093/mnras/132.2.359}
+\bibitem{MouschoviasSpitzer1976} T. Ch. Mouschovias, L. Spitzer, Note on the collapse of magnetic interstellar clouds, Astrophys. J. 210, 326 (1976). doi:\href{https://doi.org/10.1086/154835}{10.1086/154835}
+\bibitem{Mouschovias1991} T. Ch. Mouschovias, Magnetic braking, ambipolar diffusion, cloud cores, and star formation: natural length scales and protostellar masses, Astrophys. J. 373, 169 (1991). doi:\href{https://doi.org/10.1086/170035}{10.1086/170035}
+\bibitem{NakanoNakamura1978} T. Nakano, T. Nakamura, Gravitational instability of magnetized gaseous disks, Publ. Astron. Soc. Japan 30, 671 (1978). doi:\href{https://doi.org/10.1093/pasj/30.4.671}{10.1093/pasj/30.4.671}
+\bibitem{Tomisaka1988} K. Tomisaka, S. Ikeuchi, T. Nakamura, Equilibria and evolutions of magnetized, rotating, isothermal clouds. II. The extreme case: nonrotating clouds, Astrophys. J. 335, 239 (1988). doi:\href{https://doi.org/10.1086/166923}{10.1086/166923}
+\bibitem{ShuLi1997} F. H. Shu, Z.-Y. Li, Magnetic forces in an isopedic disk, Astrophys. J. 475, 251--259 (1997). doi:\href{https://doi.org/10.1086/303521}{10.1086/303521}
+\bibitem{Galli1999} D. Galli, S. Lizano, Z.-Y. Li, F. C. Adams, F. H. Shu, Scale-free equilibria of isopedic polytropic clouds, Astrophys. J. 521, 630--639 (1999), arXiv:astro-ph/9904028. doi:\href{https://doi.org/10.1086/307579}{10.1086/307579}
+\bibitem{Crutcher2012} R. M. Crutcher, Magnetic fields in molecular clouds, Annu. Rev. Astron. Astrophys. 50, 29--63 (2012). doi:\href{https://doi.org/10.1146/annurev-astro-081811-125514}{10.1146/annurev-astro-081811-125514}
+\bibitem{FederbushLuoSmoller2014} P. Federbush, T. Luo, J. Smoller, Existence of magnetic compressible fluid stars, Arch. Ration. Mech. Anal. 215, 611--631 (2015). doi:\href{https://doi.org/10.1007/s00205-014-0790-5}{10.1007/s00205-014-0790-5}
+\bibitem{JangStraussWu2019} J. Jang, W. A. Strauss, Y. Wu, Existence of rotating magnetic stars, Physica D 397, 65--74 (2019). doi:\href{https://doi.org/10.1016/j.physd.2019.03.005}{10.1016/j.physd.2019.03.005}
+\bibitem{HanawaKudohTomisaka2017} T. Hanawa, T. Kudoh, K. Tomisaka, Fragmentation of a filamentary cloud permeated by a perpendicular magnetic field, Astrophys. J. 848, 2 (2017), arXiv:1709.05149. doi:\href{https://doi.org/10.3847/1538-4357/aa8b6d}{10.3847/1538-4357/aa8b6d}
+\bibitem{vanLeer1979} B. van Leer, Towards the ultimate conservative difference scheme. V. A second-order sequel to Godunov's method, J. Comput. Phys. 32, 101--136 (1979). doi:\href{https://doi.org/10.1016/0021-9991(79)90145-1}{10.1016/0021-9991(79)90145-1}
+\bibitem{StoneGardiner2009} J. M. Stone, T. Gardiner, A simple unsplit Godunov method for multidimensional MHD, New Astron. 14, 139--148 (2009). doi:\href{https://doi.org/10.1016/j.newast.2008.06.003}{10.1016/j.newast.2008.06.003}
+\bibitem{GardinerStone2005} T. A. Gardiner, J. M. Stone, An unsplit Godunov method for ideal MHD via constrained transport, J. Comput. Phys. 205, 509--539 (2005). doi:\href{https://doi.org/10.1016/j.jcp.2004.11.016}{10.1016/j.jcp.2004.11.016}
+\bibitem{MiyoshiKusano2005} T. Miyoshi, K. Kusano, A multi-state HLL approximate Riemann solver for ideal magnetohydrodynamics, J. Comput. Phys. 208, 315--344 (2005). doi:\href{https://doi.org/10.1016/j.jcp.2005.02.017}{10.1016/j.jcp.2005.02.017}
+\bibitem{LemasterStone2009} M. N. Lemaster, J. M. Stone, Dissipation and heating in supersonic hydrodynamic and MHD turbulence, Astrophys. J. 691, 1092--1108 (2009). doi:\href{https://doi.org/10.1088/0004-637X/691/2/1092}{10.1088/0004-637X/691/2/1092}
+\bibitem{Mignone2007} A. Mignone, A simple and accurate Riemann solver for isothermal MHD, J. Comput. Phys. 225, 1427--1441 (2007). doi:\href{https://doi.org/10.1016/j.jcp.2007.01.033}{10.1016/j.jcp.2007.01.033}
+
+\bibitem{MantegazzaOronzio2026} C. Mantegazza, F. Oronzio, $X$-ADM mass and $X$-positive mass theorem, arXiv:2602.11372 (2026).
+\bibitem{Ostriker1964} J. Ostriker, The equilibrium of polytropic and isothermal cylinders, Astrophys. J. 140, 1056 (1964). doi:\href{https://doi.org/10.1086/148005}{10.1086/148005}
+\bibitem{Tomisaka2014} K. Tomisaka, Magnetohydrostatic equilibrium structure and mass of filamentary isothermal cloud threaded by lateral magnetic field, Astrophys. J. 785, 24 (2014), arXiv:1402.3033; erratum: Astrophys. J. 861, 155 (2018). doi:\href{https://doi.org/10.1088/0004-637X/785/1/24}{10.1088/0004-637X/785/1/24}
+\bibitem{HanawaTomisaka2015} T. Hanawa, K. Tomisaka, Structure and stability of filamentary clouds supported by a lateral magnetic field, Astrophys. J. 801, 11 (2015), arXiv:1501.07734. doi:\href{https://doi.org/10.1088/0004-637X/801/1/11}{10.1088/0004-637X/801/1/11}
+\bibitem{KashiwagiTomisaka2021} R. Kashiwagi, K. Tomisaka, Magnetohydrostatic equilibrium structure and mass of polytropic filamentary cloud threaded by lateral magnetic field, Astrophys. J. 911, 106 (2021), arXiv:2103.02846. doi:\href{https://doi.org/10.3847/1538-4357/abea7a}{10.3847/1538-4357/abea7a}
+\bibitem{Lieb1983} E. H. Lieb, Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities, Ann. of Math. 118, 349--374 (1983). doi:\href{https://doi.org/10.2307/2007032}{10.2307/2007032}
+\bibitem{FrankLieb2012} R. L. Frank, E. H. Lieb, A new, rearrangement-free proof of the sharp Hardy--Littlewood--Sobolev inequality, in: Spectral Theory, Function Spaces and Inequalities, Birkh\"auser, 55--67 (2012), arXiv:1010.5821. doi:\href{https://doi.org/10.1007/978-3-0348-0263-5_4}{\nolinkurl{10.1007/978-3-0348-0263-5_4}}
+\bibitem{LiebYau1987ApJ} E. H. Lieb, H.-T. Yau, A rigorous examination of the Chandrasekhar theory of stellar collapse, Astrophys. J. 323, 140--144 (1987). doi:\href{https://doi.org/10.1086/165813}{10.1086/165813}
+\bibitem{Tritsis2025} A. Tritsis, The mass-to-flux ratio in molecular clouds. What are we really measuring?, Astron. Astrophys. 706, A60 (2026), arXiv:2512.07943. doi:\href{https://doi.org/10.1051/0004-6361/202555979}{10.1051/0004-6361/202555979}
+\bibitem{Cooke2018} R. J. Cooke, M. Pettini, C. C. Steidel, One percent determination of the primordial deuterium abundance, Astrophys. J. 855, 102 (2018), arXiv:1710.11129. doi:\href{https://doi.org/10.3847/1538-4357/aaab53}{10.3847/1538-4357/aaab53}
+\bibitem{GibbonsHull1982} G. W. Gibbons, C. M. Hull, A Bogomolny bound for general relativity and solitons in $N=2$ supergravity, Phys. Lett. B 109, 190--194 (1982). doi:\href{https://doi.org/10.1016/0370-2693(82)90751-1}{10.1016/0370-2693(82)90751-1}
+\bibitem{GHHP1983} G. W. Gibbons, S. W. Hawking, G. T. Horowitz, M. J. Perry, Positive mass theorems for black holes, Commun. Math. Phys. 88, 295--308 (1983). doi:\href{https://doi.org/10.1007/BF01213209}{10.1007/BF01213209}
+\bibitem{BartnikChrusciel} R. A. Bartnik, P. T. Chru\'sciel, Boundary value problems for Dirac-type equations, J. reine angew. Math. 579, 13--73 (2005), arXiv:math/0307278. doi:\href{https://doi.org/10.1515/crll.2005.2005.579.13}{10.1515/crll.2005.2005.579.13}
+\bibitem{Raulot2025} S. Raulot, Positive energy theorems for spin initial data with charge, Class. Quantum Grav. 43, 045011 (2026), arXiv:2509.05244. doi:\href{https://doi.org/10.1088/1361-6382/ae42e9}{10.1088/1361-6382/ae42e9}
+\end{thebibliography}
+\end{document}

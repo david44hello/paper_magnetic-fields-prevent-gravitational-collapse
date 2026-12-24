@@ -1,0 +1,40 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MagneticThreshold.lemma_loading",
+    "MagneticThreshold.theorem_static_weighted",
+    "MagneticThreshold.theorem_static_identity",
+    "MagneticThreshold.theorem_outer",
+    "MagneticThreshold.proposition_frozen",
+    "MagneticThreshold.newtonCapacity_closedBall",
+    "MagneticThreshold.theorem_time",
+    "MagneticThreshold.theorem_outertime",
+    "MagneticThreshold.theorem_sharp",
+    "MagneticThreshold.proposition_disk",
+    "MagneticThreshold.proposition_disk_motion",
+    "MagneticThreshold.theorem_iff",
+    "MagneticThreshold.filament_admissible",
+    "MagneticThreshold.theorem_filament_a",
+    "MagneticThreshold.theorem_filament_b",
+    "MagneticThreshold.chandrasekhar_inequality",
+    "MagneticThreshold.theorem_excess",
+    "MagneticThreshold.proposition_soft",
+    "MagneticThreshold.proposition_soft_barrier",
+    "MagneticThreshold.layer_potential_exists",
+    "MagneticThreshold.theorem_layer",
+    "MagneticThreshold.theorem_slip_a",
+    "MagneticThreshold.theorem_slip_a_limsup",
+    "MagneticThreshold.theorem_slip_b",
+    "MagneticThreshold.theorem_gr",
+    "MagneticThreshold.lemma_witten_frame",
+    "MagneticThreshold.lemma_witten_eigenvalue"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

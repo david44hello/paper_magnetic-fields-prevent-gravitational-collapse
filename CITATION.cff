@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "Below a sharp mass-to-flux threshold, magnetic fields prevent gravitational collapse to a point"
+title: "The Nakano–Nakamura (1978) Magnetic Threshold Against Gravitational Collapse to a Point Holds for Every Cloud Shape"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: 2026-12-24
+version: "v3"
+date-released: 2026-12-30
 doi: "10.5281/zenodo.25576641"
 repository-code: "https://github.com/david44hello/paper_magnetic-fields-prevent-gravitational-collapse"
